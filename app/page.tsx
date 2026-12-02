@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import SocialHub from "@/components/SocialHub";
-import BackgroundBlob from "@/components/BackgroundBlob";
+import FestiveSeason from "@/components/FestiveSeason";
 import Stats from "@/components/Stats";
 import About from "@/components/About";
 import Services from "@/components/Services";
@@ -16,11 +16,11 @@ import ScrollReveal from "@/components/ScrollReveal";
 export default function Home() {
   return (
     <main className="main-wrapper">
-      <BackgroundBlob />
       <ScrollProgress />
       <ScrollReveal />
 
       <Navbar />
+      <FestiveSeason />
       <Hero />
       <SocialHub />
       <Stats />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./festive.css";
 
 const theSignature = localFont({
   src: "../public/fonts/Thesignature.woff",
@@ -32,7 +33,7 @@ export default function RootLayout({
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
         />
       </head>
-      <body>{children}</body>
+      <body data-season="christmas">{children}</body>
     </html>
   );
 }
