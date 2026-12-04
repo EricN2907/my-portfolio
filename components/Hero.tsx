@@ -52,6 +52,11 @@ export default function Hero() {
         <WeatherWidget variant="pill" />
       </div>
 
+      <p className="seasonal-greeting" lang="vi">
+        <span className="christmas-only">Một mùa an lành. Những ý tưởng mới.</span>
+        <span className="tet-only">Đón xuân an khang. Khởi đầu rực rỡ.</span>
+      </p>
+
       <div className="mega-top">
         <span className="mega-name">NGUYEN HOANG NAM</span>
         <span className="mega-year">
