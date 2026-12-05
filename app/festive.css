@@ -96,9 +96,9 @@ body[data-season] :is(a, button, input, textarea):focus-visible { outline: 2px s
 .seasonal-greeting { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: var(--festive-gold); font-size: clamp(1rem, 2vw, 1.3rem); margin: 4px 0 30px; letter-spacing: .02em; }
 
 body[data-season] .navbar { background: var(--festive-nav); border: 1px solid var(--festive-line); box-shadow: 0 8px 32px #00000012; }
-body[data-season] .navbar .brand-first { color: #fff3db; }
+body[data-season] .navbar .brand-first { color: #fff3db; -webkit-text-fill-color: #fff3db; background: none; }
 body[data-season] .navbar .brand-sig-img.sig-light { display: none; }
-body[data-season] .navbar .brand-sig-img.sig-dark { display: inline-block; }
+body[data-season] .navbar .brand-sig-img.sig-dark { display: inline-block; filter: brightness(0) invert(1); }
 body[data-season] .nav-links a { color: #e2d9c8; }
 body[data-season] .nav-links a::after { background: #e4bd78; }
 body[data-season] :is(.nav-btn, .hero-action-btn.primary, .filter-tab.active, .form-submit-btn, .submit-btn) { background: var(--gradient-btn); color: #fff5e9; box-shadow: 0 5px 20px #8c293022; border-color: transparent; }
@@ -124,6 +124,10 @@ body[data-season] :is(.input-group input, .input-group textarea) { background: v
 body[data-season] :is(.input-group input, .input-group textarea):focus { border-color: var(--festive-gold); box-shadow: 0 0 0 3px var(--festive-soft); }
 body[data-season] .footer-new { background: var(--festive-surface); border-color: var(--festive-line); }
 body[data-season] .scroll-progress-bar { background: var(--gradient-accent); }
+body[data-season] .contact-grid-container > * { min-width: 0; }
+body[data-season] .contact-info-card { background: var(--festive-surface); border-color: var(--festive-line); }
+body[data-season] .info-content { min-width: 0; }
+body[data-season] .info-icon { color: var(--festive-accent); background: var(--festive-soft); }
 
 @media (max-width: 1200px) {
   .festive-decoration { opacity: .35; width: 110px; }
@@ -140,6 +144,11 @@ body[data-season] .scroll-progress-bar { background: var(--gradient-accent); }
   .seasonal-greeting { margin-bottom: 24px; font-size: .95rem; }
   body[data-season] .mega-typo { margin-top: 24px; }
   body[data-season] .nav-links.active { background: var(--festive-nav); border-color: var(--festive-line); }
+  body[data-season] .contact-grid-container { grid-template-columns: minmax(0, 1fr); }
+  body[data-season] .contact-info-card { flex-wrap: wrap; padding: 20px; gap: 14px; }
+  body[data-season] .info-content { flex: 1; }
+  body[data-season] .info-content p { white-space: normal !important; overflow-wrap: anywhere !important; }
+  body[data-season] .philosophy-signature .signature-script-maywind { font-size: clamp(2.5rem, 11vw, 3.2rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .season-particles { display: none; }
