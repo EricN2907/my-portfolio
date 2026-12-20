@@ -103,17 +103,18 @@ export default function FestiveSeason() {
             <path d="M101 136q24 14 48 0m-48 18q24 14 48 0" stroke="#946e34" />
           </svg>
         </div>
-        <div className="season-particles">
-          {Array.from({ length: 24 }, (_, index) => (
-            <span key={index} className="season-particle" style={{
-              "--left": `${(index * 43 + 7) % 100}%`,
-              "--duration": `${17 + index % 9}s`,
-              "--delay": `${-index * 1.7}s`,
-              "--size": `${3 + index % 4}px`,
-              "--drift": `${index % 2 ? 45 : -45}px`,
-            } as CSSProperties} />
-          ))}
-        </div>
+      </div>
+
+      <div className={`season-particles ${effects ? "" : "effects-paused"}`} aria-hidden="true">
+        {Array.from({ length: 48 }, (_, index) => (
+          <span key={index} className="season-particle" style={{
+            "--left": `${(index * 43 + 7) % 100}%`,
+            "--duration": `${12 + index % 13}s`,
+            "--delay": `${-index * 1.7}s`,
+            "--size": `${4 + index % 6}px`,
+            "--drift": `${index % 2 ? 45 : -45}px`,
+          } as CSSProperties} />
+        ))}
       </div>
 
       <section className="season-toolbar" aria-label="Chủ đề lễ hội" lang="vi">
