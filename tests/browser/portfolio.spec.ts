@@ -1,0 +1,212 @@
+import { test, expect, type BrowserContext } from "@playwright/test";
+test.beforeEach(async({context})=>{await context.route("https://**/*",route=>route.abort());});
+function session(user = "11111111-1111-4111-8111-111111111111") {
+  const part = (data: unknown) =>
+    Buffer.from(JSON.stringify(data)).toString("base64url");
+  return {
+    access_token:
+      part({ alg: "HS256", typ: "JWT" }) +
+      "." +
+      part({
+        sub: user,
+        exp: Math.floor(Date.now() / 1000) + 3600,
+        aud: "authenticated",
+        role: "authenticated",
+      }) +
+      ".test-only",
+    refresh_token: "test-refresh",
+    token_type: "bearer",
+    expires_at: Math.floor(Date.now() / 1000) + 3600,
+    expires_in: 3600,
+    user: {
+      id: user,
+      aud: "authenticated",
+      role: "authenticated",
+      email: "owner@example.com",
+    },
+  };
+}
+async function login(context: BrowserContext, user?: string) {
+  await context.addCookies([
+    {
+      name: "sb-127-auth-token",
+      value:
+        "base64-" +
+        Buffer.from(JSON.stringify(session(user))).toString("base64url"),
+      domain: "127.0.0.1",
+      path: "/",
+      httpOnly: true,
+      sameSite: "Lax",
+    },
+  ]);
+}
+test("public contact preserves failure and prevents duplicate clicks", async ({
+  page,
+}) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.locator("#name-input").fill("Visitor");
+  await page.locator("#email-input").fill("visitor@example.com");
+  await page.locator("#msg-input").fill("Please contact me about a project");
+  await page.route("**/api/contact", (r) =>
+    r.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: '{"error":"unavailable"}',
+    }),
+  );
+  await page.getByRole("button", { name: "Send Message", exact: true }).click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Could not send" }),
+  ).toBeVisible();
+  await expect(page.locator("#msg-input")).toHaveValue(
+    "Please contact me about a project",
+  );
+  let calls = 0;
+  await page.route("**/api/contact", async (r) => {
+    calls++;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    await r.fulfill({
+      status: 202,
+      contentType: "application/json",
+      body: '{"accepted":true}',
+    });
+  });
+  await page.getByRole("button", { name: "Send Message", exact: true }).click();
+  await expect(
+    page.getByText("Message received.", { exact: false }),
+  ).toBeVisible();
+  expect(calls).toBe(1);
+  await expect(page.locator("#msg-input")).toHaveValue("");
+});
+test("anonymous and other GitHub users cannot read admin, API, drafts or media", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("button", { name: "Đăng nhập bằng GitHub" }),
+  ).toBeVisible();
+  expect((await page.request.get("/api/admin/contacts")).status()).toBe(401);
+  expect((await page.request.get("/api/media/11111111-1111-4111-8111-111111111111")).status()).toBe(404);
+  expect(
+    (
+      await page.request.get(
+        "/admin/preview/11111111-1111-4111-8111-111111111111",
+      )
+    ).status(),
+  ).toBe(404);
+  await login(context, "22222222-2222-4222-8222-222222222222");
+  expect((await page.request.get("/api/admin/contacts")).status()).toBe(403);
+});
+test("owner drafts, previews, publishes, restores and handles contacts", async ({
+  page,
+  context,
+}) => {
+  const draftName="Draft "+crypto.randomUUID().slice(0,8);
+  await login(context);
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "Tổng quan", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".studio-stat")).toHaveCount(3);
+  await page.screenshot({path:"test-results/admin-desktop.png",fullPage:true});
+  await page.getByRole("button", { name: "Nội dung", exact: true }).click();
+  await page.getByLabel("Tên", { exact: true }).fill(draftName);
+  await page.getByRole("button", { name: "Lưu bản nháp", exact: true }).click();
+  await expect(
+    page.getByText("Đã lưu bản nháp.", { exact: false }),
+  ).toBeVisible();
+  const previewHref = await page
+    .getByRole("link", { name: "Xem trước bản vừa lưu", exact: false })
+    .getAttribute("href");
+  const publicPage = await context.newPage();
+  await publicPage.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(publicPage.locator(".profile-name-heading")).not.toHaveText(
+    draftName,
+  );
+  await publicPage.goto(previewHref!, { waitUntil: "domcontentloaded" });
+  await expect(publicPage.locator(".profile-name-heading")).toHaveText(
+    draftName,
+  );
+  page.on("dialog", (d) => d.accept());
+  await page
+    .getByRole("button", { name: "Xuất bản", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByText("Đã xuất bản nội dung.", { exact: true }),
+  ).toBeVisible();
+  await publicPage.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(publicPage.locator(".profile-name-heading")).toHaveText(
+    draftName,
+  );
+  await page
+    .getByRole("button", { name: "Khôi phục thành nháp", exact: true })
+    .first()
+    .click();
+  await expect(page.getByText("Đã tạo bản nháp khôi phục.")).toBeVisible();
+  // Real Next.js contact API against the isolated test Supabase fixture.
+  const response = await page.request.post("/api/contact", {
+    headers: { origin: "http://127.0.0.1:3014", "x-test-ip": "192.0.2.10" },
+    data: {
+      name: "Browser Contact",
+      email: "visitor@example.com",
+      message: "A private test inquiry",
+      website: "",
+      requestId: crypto.randomUUID(),
+    },
+  });
+  expect(response.status()).toBe(202);
+  await page
+    .getByRole("button", { name: "Hộp thư", exact: true })
+    .first()
+    .click();
+  await page.getByRole("button").filter({ hasText: "Browser Contact" }).click();
+  await expect(
+    page.getByText("A private test inquiry", { exact: true }).first(),
+  ).toBeVisible();
+  await page.getByLabel("Trạng thái liên hệ").selectOption("processing");
+  await expect(page.getByLabel("Trạng thái liên hệ")).toHaveValue("processing");
+  await page
+    .getByLabel("Trả lời", { exact: false })
+    .fill("Thank you for your inquiry.");
+  await page.getByRole("button", { name: "Gửi trả lời", exact: true }).click();
+  await expect(page.getByText("replies_not_enabled")).toBeVisible();
+  await page.getByRole("button", { name: "Nhật ký", exact: true }).click();
+  await expect(page.getByText("mail.created", { exact: true })).toBeVisible();
+  await page.getByRole("button",{name:"Email",exact:true}).click();
+  await page.getByRole("button",{name:"Mở liên hệ",exact:true}).first().click();
+  await expect(page.getByRole("heading",{name:"Browser Contact",exact:true})).toBeVisible();
+  await publicPage.close();
+});
+test("mobile admin and public themes fit the viewport", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await login(context);
+  await page.goto("/admin", { waitUntil: "domcontentloaded" });
+  await expect(
+    page.getByRole("heading", { name: "Tổng quan", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    ),
+  ).toBe(false);
+  await page.screenshot({
+    path: "test-results/admin-mobile.png",
+    fullPage: true,
+  });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Normal", exact: true }).click();
+  await page.screenshot({path:"test-results/public-normal-mobile.png",fullPage:true});
+
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth > innerWidth,
+    ),
+  ).toBe(false);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await page.locator(".season-particles").isVisible()).toBe(false);
+});

@@ -1,21 +1,12 @@
 "use client";
+import { useContent } from "./ContentProvider";
 
 import TiltCard from "./TiltCard";
 
-const skillBadges = [
-  { name: "C# / .NET Core", icon: "fa-brands fa-microsoft" },
-  { name: "AWS Cloud & Lambda", icon: "fa-brands fa-aws" },
-  { name: "PostgreSQL & SQL Server", icon: "fa-solid fa-database" },
-  { name: "Docker & Containers", icon: "fa-brands fa-docker" },
-  { name: "Redis In-Memory Cache", icon: "fa-solid fa-bolt" },
-  { name: "MongoDB NoSQL", icon: "fa-solid fa-leaf" },
-  { name: "Clean Architecture", icon: "fa-solid fa-cubes" },
-  { name: "Git & CI/CD Actions", icon: "fa-brands fa-git-alt" },
-  { name: "Next.js & React", icon: "fa-brands fa-react" },
-  { name: "Python & RAG", icon: "fa-brands fa-python" },
-];
+
 
 export default function TechStack() {
+  const { skills: skillBadges, profile } = useContent();
   return (
     <section id="tech-stack" className="tech-section reveal-on-scroll">
       <div className="section-header text-center">
@@ -69,7 +60,7 @@ export default function TechStack() {
 
         <div className="tech-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="https://avatars.githubusercontent.com/u/136496226?v=4" alt="Tech Setup" />
+          <img src={profile.avatar} alt="Tech Setup" />
           <div className="floating-badge badge-top">
             <i className="fa-solid fa-terminal"></i> Clean Code
           </div>

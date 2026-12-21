@@ -1,14 +1,33 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, type FormEvent } from "react";
+import { useContent } from "./ContentProvider";
 import TiltCard from "./TiltCard";
 import WeatherWidget from "./WeatherWidget";
 
 export default function Contact() {
+  const {profile}=useContent();
   const [copied, setCopied] = useState(false);
 
+  const [sending,setSending]=useState(false);
+  const [notice,setNotice]=useState("");
+  const requestId=useRef<string|null>(null);
+  const busy=useRef(false);
+  async function submitContact(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();if(busy.current)return;
+    const form=event.currentTarget;const data=new FormData(form);
+    if(!requestId.current)requestId.current=crypto.randomUUID();
+    busy.current=true;setSending(true);setNotice("");
+    try{
+      const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:data.get("Name"),email:data.get("Email"),message:data.get("Message"),website:data.get("website")||"",requestId:requestId.current})});
+      if(!response.ok){setNotice(response.status===429?"Too many messages. Please try again in 15 minutes.":"Could not send. Your message is preserved; please retry or contact me by email.");return;}
+      setNotice("Message received. Thank you for getting in touch!");form.reset();requestId.current=null;
+    }catch{setNotice("Connection interrupted. You can safely try again.");}
+    finally{busy.current=false;setSending(false);}
+  }
+
   const copyEmail = () => {
-    navigator.clipboard.writeText("nemnguyenhoang2907@gmail.com");
+    navigator.clipboard.writeText(profile.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };
@@ -35,7 +54,7 @@ export default function Contact() {
               </div>
               <div className="info-content">
                 <h4>Email Address</h4>
-                <p className="email-text">nemnguyenhoang2907@gmail.com</p>
+                <p className="email-text">{profile.email}</p>
               </div>
               <button
                 className="copy-btn"
@@ -56,9 +75,9 @@ export default function Contact() {
               </div>
               <div className="info-content">
                 <h4>Phone Number</h4>
-                <p className="phone-text">0825 561 297</p>
+                <p className="phone-text">{profile.phone}</p>
               </div>
-              <a href="tel:0825561297" className="call-link-btn" title="Gọi điện">
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="call-link-btn" title="Gọi điện">
                 <i className="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -71,7 +90,7 @@ export default function Contact() {
               </div>
               <div className="info-content">
                 <h4>Location</h4>
-                <p className="location-text">Ho Chi Minh City, Vietnam</p>
+                <p className="location-text">{profile.location}</p>
                 <div style={{ marginTop: "6px" }}>
                   <WeatherWidget variant="compact" />
                 </div>
@@ -85,16 +104,18 @@ export default function Contact() {
         <div className="contact-form-container">
           <form
             className="contact-form"
-            action="mailto:nemnguyenhoang2907@gmail.com"
-            method="POST"
-            encType="text/plain"
+            onSubmit={submitContact}
+            onChange={()=>{if(!busy.current)requestId.current=null;}}
+            aria-busy={sending}
           >
+            <div className="contact-trap" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+            <fieldset disabled={sending} className="contact-fields">
             <div className="input-group">
               <label htmlFor="name-input">Your Name</label>
               <input
                 id="name-input"
                 type="text"
-                name="Name"
+                name="Name" maxLength={100}
                 placeholder="Enter your name"
                 required
               />
@@ -104,7 +125,7 @@ export default function Contact() {
               <input
                 id="email-input"
                 type="email"
-                name="Email"
+                name="Email" maxLength={254}
                 placeholder="example@domain.com"
                 required
               />
@@ -113,16 +134,18 @@ export default function Contact() {
               <label htmlFor="msg-input">Your Message</label>
               <textarea
                 id="msg-input"
-                name="Message"
+                name="Message" maxLength={5000} minLength={1}
                 rows={5}
                 placeholder="Tell me about your project, idea or inquiry..."
                 required
               ></textarea>
             </div>
             <button type="submit" className="submit-btn form-submit-btn">
-              <span>Send Message</span>
-              <i className="fa-solid fa-paper-plane"></i>
+              <span>{sending ? "Sending..." : "Send Message"}</span>
+              <i className="fa-solid fa-paper-plane" aria-hidden="true"></i>
             </button>
+            </fieldset>
+            <p role="status" aria-live="polite">{notice}</p>
           </form>
         </div>
       </div>

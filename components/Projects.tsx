@@ -1,96 +1,16 @@
 "use client";
+import { useContent } from "./ContentProvider";
 
 import { useState } from "react";
 import TiltCard from "./TiltCard";
 
-interface Project {
-  id: string;
-  title: string;
-  category: "backend" | "cloud" | "ai";
-  categoryLabel: string;
-  description: string;
-  image: string;
-  github: string;
-  tags: string[];
-  featured?: boolean;
-}
 
-const projectsData: Project[] = [
-  {
-    id: "prm393",
-    title: "PRM393-SU26-GRP6/BE",
-    category: "backend",
-    categoryLabel: "Backend & API",
-    description:
-      "Hệ thống Backend đóng góp trong môi trường làm việc nhóm chuyên nghiệp, thiết kế chuẩn RESTful API và tối ưu luồng xử lý dữ liệu.",
-    image: "https://opengraph.githubassets.com/1/PRM393-SU26-GRP6/BE",
-    github: "https://github.com/PRM393-SU26-GRP6/BE",
-    tags: [".NET", "RESTful API", "Clean Architecture", "SQL Server"],
-    featured: true,
-  },
-  {
-    id: "edu-nexus",
-    title: "Edu-Nexus-EXE/BE",
-    category: "backend",
-    categoryLabel: "Backend & API",
-    description:
-      "Kiến trúc Backend vững chắc và mở rộng linh hoạt cho hệ thống giáo dục kết nối, quản lý phân quyền và dữ liệu người dùng đa vai trò.",
-    image: "https://opengraph.githubassets.com/1/Edu-Nexus-EXE/BE",
-    github: "https://github.com/Edu-Nexus-EXE/BE",
-    tags: ["C#", "Entity Framework", "JWT Auth", "PostgreSQL"],
-    featured: true,
-  },
-  {
-    id: "pied-lms",
-    title: "PiedTeam/pied-lms",
-    category: "backend",
-    categoryLabel: "Backend & API",
-    description:
-      "Hệ thống quản lý học tập (LMS) mã nguồn mở với hiệu năng cao, cơ chế caching và quản lý tài nguyên học tập quy mô lớn.",
-    image: "https://opengraph.githubassets.com/1/PiedTeam/pied-lms",
-    github: "https://github.com/PiedTeam/pied-lms",
-    tags: ["Node.js", "Express", "Redis", "Docker", "MongoDB"],
-  },
-  {
-    id: "rag-financial",
-    title: "RAG-Financial-Analysis",
-    category: "ai",
-    categoryLabel: "AI & Data",
-    description:
-      "Hệ thống phân tích tài chính kết hợp sức mạnh của công nghệ RAG (Retrieval-Augmented Generation) để tự động hóa trích xuất và phân tích báo cáo.",
-    image: "https://opengraph.githubassets.com/1/RAG-Financial-System-Analysis/BE",
-    github: "https://github.com/RAG-Financial-System-Analysis/BE",
-    tags: ["Python", "FastAPI", "Vector DB", "LangChain", "RAG"],
-    featured: true,
-  },
-  {
-    id: "fcj-serverless",
-    title: "FCJ-Serverless-Student",
-    category: "cloud",
-    categoryLabel: "Cloud & Serverless",
-    description:
-      "Hệ thống quản lý sinh viên vận hành hoàn toàn trên kiến trúc AWS Serverless, tối ưu chi phí và tự động co giãn không giới hạn.",
-    image: "https://opengraph.githubassets.com/1/EricN2907/fcj-fall2025-serverless-student-management-system",
-    github: "https://github.com/EricN2907/fcj-fall2025-serverless-student-management-system",
-    tags: ["AWS Lambda", "API Gateway", "DynamoDB", "Serverless"],
-    featured: true,
-  },
-  {
-    id: "dna-testing",
-    title: "DNA-Testing-Service",
-    category: "backend",
-    categoryLabel: "Backend & API",
-    description:
-      "Hệ thống backend quản lý dịch vụ xét nghiệm DNA chặt chẽ và bảo mật cao, đảm bảo tính toàn vẹn và bảo mật dữ liệu y tế nhạy cảm.",
-    image: "https://opengraph.githubassets.com/1/nguyenbatan21112003/DNA-Testing-Service-Management",
-    github: "https://github.com/nguyenbatan21112003/DNA-Testing-Service-Management",
-    tags: [".NET Core", "SQL Server", "Security", "Clean Arch"],
-  },
-];
+
 
 type CategoryFilter = "all" | "backend" | "cloud" | "ai";
 
 export default function Projects() {
+  const { projects: projectsData } = useContent();
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>("all");
 
   const filteredProjects =

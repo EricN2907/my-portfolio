@@ -1,8 +1,10 @@
 "use client";
 
+import { useContent } from "./ContentProvider";
 import Signature from "./Signature";
 
 export default function Footer() {
+  const {profile,socials}=useContent();
   return (
     <footer className="footer-new">
       <div className="footer-container">
@@ -36,15 +38,15 @@ export default function Footer() {
           <div className="footer-contact-items">
             <div className="footer-item">
               <i className="fa-solid fa-location-dot"></i>
-              <span>Ho Chi Minh City, Vietnam</span>
+              <span>{profile.location}</span>
             </div>
             <div className="footer-item">
               <i className="fa-solid fa-phone"></i>
-              <a href="tel:0825561297">0825 561 297</a>
+              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
             </div>
             <div className="footer-item">
               <i className="fa-solid fa-envelope"></i>
-              <a href="mailto:nemnguyenhoang2907@gmail.com">nemnguyenhoang2907@gmail.com</a>
+              <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>
           </div>
         </div>
@@ -62,7 +64,7 @@ export default function Footer() {
 
           <div className="footer-socials">
             <a
-              href="https://github.com/EricN2907"
+              href={socials.find(s=>s.badgeClass==="github-pill")?.url||"https://github.com/EricN2907"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -71,7 +73,7 @@ export default function Footer() {
               <i className="fa-brands fa-github"></i>
             </a>
             <a
-              href="https://www.facebook.com/Nemsadboiz2907"
+              href={socials.find(s=>s.badgeClass==="facebook-pill")?.url||"https://www.facebook.com/Nemsadboiz2907"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -80,7 +82,7 @@ export default function Footer() {
               <i className="fa-brands fa-facebook"></i>
             </a>
             <a
-              href="mailto:nemnguyenhoang2907@gmail.com"
+              href={`mailto:${profile.email}`}
               aria-label="Email"
               title="Send an Email"
             >
@@ -93,7 +95,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} Nguyen Hoang Nam (EricNem). All rights reserved.</p>
         <p className="footer-tech-credit">
-          Powered by <strong>Next.js 14 App Router</strong> &bull; TypeScript &bull; Custom Animations
+          Powered by <strong>Next.js App Router</strong> &bull; TypeScript &bull; Custom Animations
         </p>
       </div>
     </footer>

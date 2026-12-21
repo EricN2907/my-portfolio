@@ -1,8 +1,9 @@
 "use client";
 
+import { useContent } from "./ContentProvider";
 import { useEffect, useState, type CSSProperties } from "react";
 
-type Season = "christmas" | "tet";
+type Season = "normal" | "christmas" | "tet";
 
 function ChristmasTree() {
   return (
@@ -60,19 +61,22 @@ function BlossomBranch() {
 }
 
 export default function FestiveSeason() {
-  const [season, setSeason] = useState<Season>("christmas");
-  const [effects, setEffects] = useState(true);
+  const {settings}=useContent();
+  const [season, setSeason] = useState<Season>(settings.season);
+  const [effects, setEffects] = useState(settings.effects);
 
   useEffect(() => {
+    document.body.dataset.season = settings.season;
     try {
       const saved = localStorage.getItem("portfolio-season");
-      if (saved === "christmas" || saved === "tet") {
+      if (saved === "normal" || saved === "christmas" || saved === "tet") {
         setSeason(saved);
         document.body.dataset.season = saved;
       }
-      setEffects(localStorage.getItem("portfolio-season-effects") !== "off");
+      const stored=localStorage.getItem("portfolio-season-effects");
+      setEffects(stored===null?settings.effects:stored!=="off");
     } catch { /* The seasonal controls also work when storage is unavailable. */ }
-  }, []);
+  }, [settings]);
 
   const selectSeason = (next: Season) => {
     setSeason(next);
@@ -120,9 +124,10 @@ export default function FestiveSeason() {
       <section className="season-toolbar" aria-label="Chủ đề lễ hội" lang="vi">
         <div className="season-edition" aria-live="polite">
           <span className="season-edition-dot" />
-          {season === "christmas" ? "THE CHRISTMAS EDITION" : "THE TẾT EDITION"}
+          {season === "normal" ? "THE EVERYDAY EDITION" : season === "christmas" ? "THE CHRISTMAS EDITION" : "THE TẾT EDITION"}
         </div>
         <div className="season-options" role="group" aria-label="Chọn chủ đề">
+          <button type="button" aria-pressed={season === "normal"} onClick={() => selectSeason("normal")}>Normal</button>
           <button type="button" aria-pressed={season === "christmas"} onClick={() => selectSeason("christmas")}>
             <span aria-hidden="true">✦</span> Giáng sinh
           </button>

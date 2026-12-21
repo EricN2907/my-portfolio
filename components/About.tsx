@@ -1,15 +1,17 @@
 "use client";
 
 import Signature from "./Signature";
+import { useContent } from "./ContentProvider";
 
 export default function About() {
+  const {profile,socials}=useContent();
   return (
     <>
       <section className="hero-profile reveal-on-scroll">
         <div className="profile-avatar-container">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://avatars.githubusercontent.com/u/136496226?v=4"
+            src={profile.avatar}
             alt="Hoang Nam Profile"
             className="profile-pic"
           />
@@ -19,12 +21,12 @@ export default function About() {
         </div>
 
         <div className="profile-info-intro">
-          <h3 className="profile-name-heading">Nguyễn Hoàng Nam</h3>
-          <p className="profile-role-sub">Backend Developer &amp; Cloud Enthusiast</p>
+          <h3 className="profile-name-heading">{profile.name}</h3>
+          <p className="profile-role-sub">{profile.role}</p>
         </div>
 
         <div className="action-buttons">
-          <a href="/Nguyen-Hoang-Nam-CV.pdf" target="_blank" className="btn btn-outline cv-btn">
+          <a href={profile.cv} target="_blank" className="btn btn-outline cv-btn">
             <i className="fa-solid fa-file-arrow-down"></i> Download CV
           </a>
           <a href="#contact" className="btn btn-outline contact-quick-btn">
@@ -34,7 +36,7 @@ export default function About() {
 
         <div className="social-icons" style={{ marginTop: "25px" }}>
           <a
-            href="https://github.com/EricN2907"
+            href={socials.find(s=>s.badgeClass==="github-pill")?.url||"https://github.com/EricN2907"}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
@@ -42,14 +44,14 @@ export default function About() {
             <i className="fa-brands fa-github"></i>
           </a>
           <a
-            href="https://www.facebook.com/Nemsadboiz2907"
+            href={socials.find(s=>s.badgeClass==="facebook-pill")?.url||"https://www.facebook.com/Nemsadboiz2907"}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook Profile"
           >
             <i className="fa-brands fa-facebook"></i>
           </a>
-          <a href="mailto:nemnguyenhoang2907@gmail.com" aria-label="Send Email">
+          <a href={`mailto:${profile.email}`} aria-label="Send Email">
             <i className="fa-solid fa-envelope"></i>
           </a>
         </div>
@@ -70,10 +72,7 @@ export default function About() {
           <div className="philosophy-manifesto">
             <span className="philosophy-eyebrow">A NOTE TO MYSELF</span>
             <span className="philosophy-quote-mark" aria-hidden="true">“</span>
-            <blockquote className="philosophy-quote">
-              Cuộc sống không phải lúc nào cũng màu hồng,<br className="philosophy-linebreak" />
-              muốn thấy <em>cầu vồng</em> phải chấp nhận những cơn mưa.
-            </blockquote>
+            <blockquote className="philosophy-quote">{profile.philosophy}</blockquote>
             <div className="philosophy-signoff">
               <span className="philosophy-note">Keep learning. Keep building.</span>
               <Signature name="Eric Nem" allowCustomDraw={false} defaultMode="font" className="philosophy-signature" />

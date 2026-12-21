@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useContent } from "./ContentProvider";
 import WeatherWidget from "./WeatherWidget";
 
 const roles = [
@@ -11,13 +12,14 @@ const roles = [
 ];
 
 export default function Hero() {
+  const {profile}=useContent();
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayText, setDisplayText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [typingSpeed, setTypingSpeed] = useState(90);
 
   useEffect(() => {
-    const currentRole = roles[roleIndex];
+    const currentRole = roleIndex===0 ? profile.role.toUpperCase() : roles[roleIndex];
 
     const handleTyping = () => {
       if (!isDeleting) {
@@ -43,7 +45,7 @@ export default function Hero() {
 
     const timer = setTimeout(handleTyping, typingSpeed);
     return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex, typingSpeed]);
+  }, [displayText, isDeleting, roleIndex, typingSpeed, profile.role]);
 
   return (
     <section className="mega-typo reveal-on-scroll">
@@ -58,7 +60,7 @@ export default function Hero() {
       </p>
 
       <div className="mega-top">
-        <span className="mega-name">NGUYEN HOANG NAM</span>
+        <span className="mega-name">{profile.name.toUpperCase()}</span>
         <span className="mega-year">
           <svg className="deco-sparkle" viewBox="0 0 40 40">
             <path
@@ -95,7 +97,7 @@ export default function Hero() {
           </span>
         </div>
         <p className="mega-tagline">
-          Crafting scalable backend architectures, high-throughput APIs, and cloud-native solutions.
+          {profile.tagline}
         </p>
       </div>
 
@@ -104,7 +106,7 @@ export default function Hero() {
         <a href="#projects" className="hero-action-btn primary">
           <i className="fa-solid fa-code"></i> Explore Projects
         </a>
-        <a href="/Nguyen-Hoang-Nam-CV.pdf" target="_blank" className="hero-action-btn secondary">
+        <a href={profile.cv} target="_blank" className="hero-action-btn secondary">
           <i className="fa-solid fa-file-arrow-down"></i> Resume / CV
         </a>
         <a href="#contact" className="hero-action-btn ghost">

@@ -1,3 +1,17 @@
+# EricNem Portfolio + Studio
+
+Next.js 16 / React 19 portfolio with an owner-only `/admin` for content drafts, publication history, private assets, contact inbox, Resend replies and audit logs.
+
+- [Setup, environment variables, Resend and backup/restore](docs/admin-setup.md)
+- [Local environment template](.env.example)
+- [Supabase migration](supabase/migrations/202612210001_portfolio.sql)
+
+Use `npm ci`, copy `.env.example` to `.env.local`, configure your own dedicated services, then run `npm run dev`. The public page retains initial content before services are configured; the admin and contact API fail closed until setup is complete.
+
+Verification: `npm run lint`, `npm test`, `npm run build`, then `npm run test:e2e`. PostgreSQL tests require a fresh local test database and `TEST_DATABASE_URL`; see the setup guide. Browser tests use local service fixtures and send no real mail.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
