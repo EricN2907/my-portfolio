@@ -175,6 +175,26 @@ export default function BackgroundBlob() {
       {/* High-Performance Canvas for Dynamic Starfield, Meteors & Night Fireflies */}
       <canvas ref={canvasRef} className="sky-stars-canvas" aria-hidden="true" />
 
+      <div className="deep-space-atmosphere" aria-hidden="true">
+        <div className="nebula-cloud nebula-violet" />
+        <div className="nebula-cloud nebula-blue" />
+        <svg className="constellation-map" viewBox="0 0 1440 960" fill="none" preserveAspectRatio="xMidYMid slice">
+          <g className="constellation constellation-west">
+            <path d="M62 244 L128 196 L206 229 L252 147 L325 171 M128 196 L151 113" />
+            <circle cx="62" cy="244" r="2.5" /><circle cx="128" cy="196" r="3" />
+            <circle cx="206" cy="229" r="2" /><circle cx="252" cy="147" r="3" />
+            <circle cx="325" cy="171" r="2" /><circle cx="151" cy="113" r="2" />
+          </g>
+          <g className="constellation constellation-east">
+            <path d="M1115 590 L1183 535 L1251 573 L1315 484 L1373 511 M1251 573 L1278 668 L1351 703" />
+            <circle cx="1115" cy="590" r="2" /><circle cx="1183" cy="535" r="3" />
+            <circle cx="1251" cy="573" r="2.5" /><circle cx="1315" cy="484" r="2" />
+            <circle cx="1373" cy="511" r="3" /><circle cx="1278" cy="668" r="2" />
+            <circle cx="1351" cy="703" r="2.5" />
+          </g>
+        </svg>
+      </div>
+
       {/* Celestial Moon: Crescent body with glowing atmospheric halo */}
       <div id="skyMoonElement" className="sky-moon-element" aria-hidden="true">
         <div className="moon-body"></div>

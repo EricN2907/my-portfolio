@@ -99,6 +99,9 @@ export default function Signature({
           <span className="signature-script-maywind">
             {name}
           </span>
+          <svg className="signature-handwritten-flourish" viewBox="0 0 300 60" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M18 38 C65 28 142 23 239 12 C268 8 280 7 282 9 C285 16 184 53 131 52 C106 51 160 28 230 15" />
+          </svg>
         </div>
       )}
 

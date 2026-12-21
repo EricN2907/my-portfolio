@@ -1,6 +1,5 @@
 "use client";
 
-import TiltCard from "./TiltCard";
 import Signature from "./Signature";
 
 export default function About() {
@@ -67,34 +66,37 @@ export default function About() {
           </p>
         </div>
 
-        <div className="quotes-grid">
-          <TiltCard className="quote-tilt-wrapper" maxTilt={6}>
-            <div className="quote-card primary-quote">
-              <i className="fa-solid fa-quote-left quote-icon"></i>
-              <p className="bio-text">
-                &quot;Cuộc sống không phải lúc nào cũng màu hồng, muốn thấy cầu vồng phải chấp nhận những cơn mưa.&quot;
-              </p>
-              <div className="quote-signature-wrapper">
-                <Signature name="EricNem" allowCustomDraw={false} defaultMode="font" />
+        <div className="philosophy-panel">
+          <div className="philosophy-manifesto">
+            <span className="philosophy-eyebrow">A NOTE TO MYSELF</span>
+            <span className="philosophy-quote-mark" aria-hidden="true">“</span>
+            <blockquote className="philosophy-quote">
+              Cuộc sống không phải lúc nào cũng màu hồng,<br className="philosophy-linebreak" />
+              muốn thấy <em>cầu vồng</em> phải chấp nhận những cơn mưa.
+            </blockquote>
+            <div className="philosophy-signoff">
+              <span className="philosophy-note">Keep learning. Keep building.</span>
+              <Signature name="Eric Nem" allowCustomDraw={false} defaultMode="font" className="philosophy-signature" />
+            </div>
+          </div>
+          <div className="philosophy-principles">
+            <article className="philosophy-principle">
+              <span className="philosophy-number" aria-hidden="true">01 /</span>
+              <div>
+                <h3>Làm chủ công nghệ</h3>
+                <p>“Hãy chơi code và đừng để code chơi.”</p>
               </div>
-            </div>
-          </TiltCard>
-
-          <TiltCard className="quote-tilt-wrapper" maxTilt={6}>
-            <div className="quote-card secondary-quote">
-              <i className="fa-solid fa-bolt quote-icon-small"></i>
-              <p className="quote-title">Làm chủ công nghệ</p>
-              <p className="quote-body">&quot;Hãy chơi code và đừng để code chơi.&quot;</p>
-            </div>
-          </TiltCard>
-
-          <TiltCard className="quote-tilt-wrapper" maxTilt={6}>
-            <div className="quote-card secondary-quote">
-              <i className="fa-solid fa-wand-magic-sparkles quote-icon-small"></i>
-              <p className="quote-title">Kiến tạo tương lai</p>
-              <p className="quote-body">&quot;If ur life didn&apos;t create a miracle, then create ones.&quot;</p>
-            </div>
-          </TiltCard>
+              <i className="fa-solid fa-bolt" aria-hidden="true" />
+            </article>
+            <article className="philosophy-principle">
+              <span className="philosophy-number" aria-hidden="true">02 /</span>
+              <div>
+                <h3>Kiến tạo tương lai</h3>
+                <p>“If life hasn’t given you a miracle, create one.”</p>
+              </div>
+              <i className="fa-solid fa-wand-magic-sparkles" aria-hidden="true" />
+            </article>
+          </div>
         </div>
       </section>
     </>
