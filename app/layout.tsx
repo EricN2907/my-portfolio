@@ -10,8 +10,9 @@ const theSignature = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "EricNem - Backend Developer",
-  description: "Portfolio of Nguyen Hoang Nam (EricNem) - Backend Developer",
+  title: "EricN2907",
+  description:
+    "Portfolio of Nguyen Hoang Nam (EricN2907) - Currently Full Stack Developer at LazTar",
 };
 
 export default function RootLayout({
