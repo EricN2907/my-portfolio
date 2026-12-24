@@ -2282,6 +2282,21 @@ body {
   margin-bottom: 0;
 }
 
+.hero-current-role {
+  max-width: 100%;
+  color: var(--text-main);
+  font-size: clamp(0.8rem, 2.8vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.hero-current-role .status-dot {
+  flex-shrink: 0;
+  animation: none;
+}
+
 .weather-widget-wrapper {
   position: relative;
   display: inline-block;

@@ -51,6 +51,10 @@ export default function Hero() {
     <section className="mega-typo reveal-on-scroll">
       {/* Top Status & Weather Badges */}
       <div className="hero-top-badges">
+        <p className="hero-status-pill hero-current-role">
+          <span className="status-dot" aria-hidden="true" />
+          {profile.role}
+        </p>
         <WeatherWidget variant="pill" />
       </div>
 

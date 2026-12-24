@@ -152,6 +152,18 @@
   ],
   "experience": [
     {
+      "period": "2026 - Present",
+      "role": "Full Stack Developer",
+      "organization": "LazTar",
+      "type": "Current Role",
+      "description": "Hiện đang làm Full Stack Developer tại LazTar, đồng hành cùng đội ngũ khoảng 3 tháng và tham gia phát triển cả frontend lẫn backend.",
+      "skills": [
+        "Full Stack Development",
+        "Frontend",
+        "Backend"
+      ]
+    },
+    {
       "period": "2024 - Present",
       "role": "Kỹ sư Phần mềm (Software Engineering)",
       "organization": "FPT University",
