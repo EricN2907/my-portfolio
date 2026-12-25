@@ -1,4 +1,5 @@
 "use client";
+import { CvActions } from "./CvActions";
 
 import Signature from "./Signature";
 import { useContent } from "./ContentProvider";
@@ -26,9 +27,7 @@ export default function About() {
         </div>
 
         <div className="action-buttons">
-          <a href={profile.cv} target="_blank" className="btn btn-outline cv-btn">
-            <i className="fa-solid fa-file-arrow-down"></i> Download CV
-          </a>
+          <CvActions className="btn btn-outline cv-btn" />
           <a href="#contact" className="btn btn-outline contact-quick-btn">
             <i className="fa-solid fa-envelope"></i> Contact Me
           </a>

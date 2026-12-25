@@ -14,9 +14,9 @@ const services: ServiceItem[] = [
   {
     icon: "fa-solid fa-server",
     title: "Backend & System Architecture",
-    subtitle: "High-Performance Core",
+    subtitle: "API Development",
     description:
-      "Thiết kế và triển khai kiến trúc Clean Architecture, CQRS, và RESTful/gRPC APIs chuẩn hóa. Đảm bảo hệ thống đạt độ tin cậy cao, dễ mở rộng và tuân thủ chặt chẽ các nguyên lý SOLID.",
+      "Xây dựng REST API bằng .NET, tách logic nghiệp vụ khỏi phần lưu trữ dữ liệu theo Clean Architecture.",
     tags: ["C# / .NET", "Clean Architecture", "RESTful API", "SOLID"],
   },
   {
@@ -24,7 +24,7 @@ const services: ServiceItem[] = [
     title: "Cloud & Serverless Solutions",
     subtitle: "Scalable Infrastructure",
     description:
-      "Tối ưu chi phí và tự động co giãn bằng kiến trúc AWS Serverless (Lambda, API Gateway, DynamoDB, S3). Triển khai hệ thống microservices không phụ thuộc hạ tầng máy chủ vật lý.",
+      "Kết nối API Gateway với Lambda để xử lý yêu cầu, lưu dữ liệu trong DynamoDB và tệp trên S3.",
     tags: ["AWS Lambda", "API Gateway", "DynamoDB", "Serverless"],
   },
   {
@@ -32,7 +32,7 @@ const services: ServiceItem[] = [
     title: "Database Design & Optimization",
     subtitle: "Data Reliability & Speed",
     description:
-      "Mô hình hóa cơ sở dữ liệu quan hệ (PostgreSQL, MySQL, SQL Server) và NoSQL (MongoDB). Tối ưu hóa câu truy vấn phức tạp, đánh index khoa học và caching siêu tốc với Redis.",
+      "Thiết kế dữ liệu quan hệ và NoSQL, viết truy vấn, tạo chỉ mục và lưu đệm bằng Redis.",
     tags: ["PostgreSQL", "MongoDB", "Redis Cache", "Query Tuning"],
   },
   {
@@ -40,7 +40,7 @@ const services: ServiceItem[] = [
     title: "Security, DevOps & CI/CD",
     subtitle: "Automated & Protected",
     description:
-      "Đóng gói ứng dụng với Docker, thiết lập quy trình tự động hóa kiểm thử và triển khai CI/CD qua GitHub Actions. Bảo mật API đa lớp với JWT, OAuth2 và kiểm soát truy cập phân quyền.",
+      "Đóng gói ứng dụng với Docker, chạy kiểm thử và triển khai qua GitHub Actions. Xác thực người dùng và kiểm tra quyền truy cập API.",
     tags: ["Docker", "CI/CD Actions", "JWT / OAuth2", "API Security"],
   },
 ];

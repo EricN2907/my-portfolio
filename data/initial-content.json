@@ -2,7 +2,7 @@
   "profile": {
     "name": "Nguyễn Hoàng Nam",
     "role": "Currently Full Stack Developer at LazTar",
-    "tagline": "Crafting scalable backend architectures, high-throughput APIs, and cloud-native solutions.",
+    "tagline": "Building web applications with React, .NET APIs and AWS.",
     "avatar": "https://avatars.githubusercontent.com/u/136496226?v=4",
     "cv": "/Nguyen-Hoang-Nam-CV.pdf",
     "email": "nemnguyenhoang2907@gmail.com",
@@ -16,7 +16,7 @@
       "title": "PRM393-SU26-GRP6/BE",
       "category": "backend",
       "categoryLabel": "Backend & API",
-      "description": "Hệ thống Backend đóng góp trong môi trường làm việc nhóm chuyên nghiệp, thiết kế chuẩn RESTful API và tối ưu luồng xử lý dữ liệu.",
+      "description": "Phát triển REST API bằng .NET và xử lý dữ liệu với SQL Server trong dự án nhóm.",
       "image": "https://opengraph.githubassets.com/1/PRM393-SU26-GRP6/BE",
       "github": "https://github.com/PRM393-SU26-GRP6/BE",
       "tags": [
@@ -32,7 +32,7 @@
       "title": "Edu-Nexus-EXE/BE",
       "category": "backend",
       "categoryLabel": "Backend & API",
-      "description": "Kiến trúc Backend vững chắc và mở rộng linh hoạt cho hệ thống giáo dục kết nối, quản lý phân quyền và dữ liệu người dùng đa vai trò.",
+      "description": "Backend cho nền tảng giáo dục, quản lý thông tin người dùng và phân quyền theo vai trò.",
       "image": "https://opengraph.githubassets.com/1/Edu-Nexus-EXE/BE",
       "github": "https://github.com/Edu-Nexus-EXE/BE",
       "tags": [
@@ -48,7 +48,7 @@
       "title": "PiedTeam/pied-lms",
       "category": "backend",
       "categoryLabel": "Backend & API",
-      "description": "Hệ thống quản lý học tập (LMS) mã nguồn mở với hiệu năng cao, cơ chế caching và quản lý tài nguyên học tập quy mô lớn.",
+      "description": "Hệ thống quản lý học tập mã nguồn mở, sử dụng Redis để lưu đệm dữ liệu và MongoDB để quản lý tài nguyên học tập.",
       "image": "https://opengraph.githubassets.com/1/PiedTeam/pied-lms",
       "github": "https://github.com/PiedTeam/pied-lms",
       "tags": [
@@ -81,7 +81,7 @@
       "title": "FCJ-Serverless-Student",
       "category": "cloud",
       "categoryLabel": "Cloud & Serverless",
-      "description": "Hệ thống quản lý sinh viên vận hành hoàn toàn trên kiến trúc AWS Serverless, tối ưu chi phí và tự động co giãn không giới hạn.",
+      "description": "Ứng dụng quản lý sinh viên với API Gateway, AWS Lambda và DynamoDB.",
       "image": "https://opengraph.githubassets.com/1/EricN2907/fcj-fall2025-serverless-student-management-system",
       "github": "https://github.com/EricN2907/fcj-fall2025-serverless-student-management-system",
       "tags": [
@@ -97,7 +97,7 @@
       "title": "DNA-Testing-Service",
       "category": "backend",
       "categoryLabel": "Backend & API",
-      "description": "Hệ thống backend quản lý dịch vụ xét nghiệm DNA chặt chẽ và bảo mật cao, đảm bảo tính toàn vẹn và bảo mật dữ liệu y tế nhạy cảm.",
+      "description": "Backend quản lý dịch vụ xét nghiệm DNA với .NET Core và SQL Server.",
       "image": "https://opengraph.githubassets.com/1/nguyenbatan21112003/DNA-Testing-Service-Management",
       "github": "https://github.com/nguyenbatan21112003/DNA-Testing-Service-Management",
       "tags": [
@@ -111,43 +111,43 @@
   "skills": [
     {
       "name": "C# / .NET Core",
-      "icon": "fa-brands fa-microsoft"
+      "icon": "dotnet"
     },
     {
       "name": "AWS Cloud & Lambda",
-      "icon": "fa-brands fa-aws"
+      "icon": "amazonaws"
     },
     {
       "name": "PostgreSQL & SQL Server",
-      "icon": "fa-solid fa-database"
+      "icon": "postgresql"
     },
     {
       "name": "Docker & Containers",
-      "icon": "fa-brands fa-docker"
+      "icon": "docker"
     },
     {
       "name": "Redis In-Memory Cache",
-      "icon": "fa-solid fa-bolt"
+      "icon": "redis"
     },
     {
       "name": "MongoDB NoSQL",
-      "icon": "fa-solid fa-leaf"
+      "icon": "mongodb"
     },
     {
       "name": "Clean Architecture",
-      "icon": "fa-solid fa-cubes"
+      "icon": "architecture"
     },
     {
-      "name": "Git & CI/CD Actions",
-      "icon": "fa-brands fa-git-alt"
+      "name": "Git & GitHub Actions",
+      "icon": "githubactions"
     },
     {
       "name": "Next.js & React",
-      "icon": "fa-brands fa-react"
+      "icon": "react"
     },
     {
       "name": "Python & RAG",
-      "icon": "fa-brands fa-python"
+      "icon": "python"
     }
   ],
   "experience": [
@@ -165,15 +165,17 @@
     },
     {
       "period": "2024 - Present",
-      "role": "Kỹ sư Phần mềm (Software Engineering)",
+      "role": "Sinh viên Kỹ thuật phần mềm",
       "organization": "FPT University",
-      "type": "Education & Degree",
-      "description": "Tập trung nghiên cứu chuyên sâu về Kiến trúc phần mềm doanh nghiệp, Cấu trúc dữ liệu & Giải thuật, Hệ quản trị cơ sở dữ liệu và Lập trình hướng đối tượng nâng cao.",
+      "type": "Education",
+      "description": "Theo học Kỹ thuật phần mềm tại FPT University, xây dựng nền tảng về lập trình hướng đối tượng, cấu trúc dữ liệu và giải thuật, cơ sở dữ liệu, hệ điều hành và mạng máy tính. Tìm hiểu TCP/IP, HTTP và cách các thành phần ứng dụng giao tiếp.",
       "skills": [
-        "Data Structures",
         "OOP",
-        "Software Architecture",
-        "Database Design"
+        "Data Structures & Algorithms",
+        "Database Fundamentals",
+        "Operating Systems",
+        "Computer Networking",
+        "TCP/IP & HTTP"
       ]
     },
     {
@@ -181,7 +183,7 @@
       "role": "Backend & Cloud Engineer (Dự án FCJ)",
       "organization": "FCJ Serverless Student Management",
       "type": "Cloud & Serverless",
-      "description": "Thiết kế toàn bộ kiến trúc Serverless trên nền tảng AWS. Sử dụng AWS Lambda, API Gateway và DynamoDB để quản lý sinh viên với thời gian phản hồi dưới 100ms và chi phí vận hành tiệm cận 0.",
+      "description": "Phát triển ứng dụng quản lý sinh viên theo hướng serverless trên AWS, sử dụng Lambda để xử lý nghiệp vụ, API Gateway cung cấp API và DynamoDB lưu dữ liệu.",
       "skills": [
         "AWS Lambda",
         "API Gateway",
@@ -194,13 +196,13 @@
       "role": "Core Backend Contributor",
       "organization": "PiedTeam LMS & Edu-Nexus Platform",
       "type": "Open Source & Teamwork",
-      "description": "Phát triển hệ thống quản lý học tập và nền tảng kết nối giáo dục. Xây dựng authentication đa tầng, phân quyền RBAC, tích hợp API thanh toán và tối ưu hóa truy vấn dữ liệu lớn.",
+      "description": "Tham gia phát triển backend cho hệ thống quản lý học tập và nền tảng kết nối giáo dục. Xây dựng API, chức năng đăng nhập, xác thực người dùng và phân quyền theo vai trò (RBAC). Làm việc với dữ liệu trên PostgreSQL.",
       "skills": [
         "C# / .NET",
         "Clean Architecture",
         "PostgreSQL",
         "Docker",
-        "Git Flow"
+        "GitHub Flow"
       ]
     },
     {
@@ -243,19 +245,20 @@
       "badgeClass": "email-pill"
     },
     {
-      "name": "Phone / Zalo",
+      "name": "Zalo",
       "handle": "0825 561 297",
-      "url": "tel:0825561297",
-      "icon": "fa-solid fa-phone",
-      "badgeClass": "phone-pill"
+      "url": "https://zalo.me/0825561297",
+      "icon": "fa-solid fa-comment",
+      "badgeClass": "phone-pill",
+      "isExternal": true
     },
     {
       "name": "Curriculum Vitae",
-      "handle": "PDF Download",
-      "url": "/Nguyen-Hoang-Nam-CV.pdf",
-      "icon": "fa-solid fa-file-arrow-down",
+      "handle": "Xem CV",
+      "url": "/cv",
+      "icon": "fa-solid fa-file-lines",
       "badgeClass": "resume-pill",
-      "isExternal": true
+      "isExternal": false
     }
   ],
   "settings": {

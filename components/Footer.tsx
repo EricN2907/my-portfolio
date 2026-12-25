@@ -1,4 +1,6 @@
 "use client";
+import { zaloUrl } from "@/lib/zalo";
+import TechIcon from "./TechIcon";
 
 import { useContent } from "./ContentProvider";
 import Signature from "./Signature";
@@ -41,8 +43,8 @@ export default function Footer() {
               <span>{profile.location}</span>
             </div>
             <div className="footer-item">
-              <i className="fa-solid fa-phone"></i>
-              <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+              <TechIcon name="zalo" />
+              <a href={zaloUrl(profile.phone)} target="_blank" rel="noopener noreferrer">Zalo · {profile.phone}</a>
             </div>
             <div className="footer-item">
               <i className="fa-solid fa-envelope"></i>

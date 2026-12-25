@@ -1,0 +1,80 @@
+.page {
+  min-height: 100vh;
+  padding: 24px 16px 64px;
+  background: #edf1ee;
+  color: #243633;
+  font: 1rem/1.55 "Outfit", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.page a {
+  color: #126153;
+  text-underline-offset: 0.2em;
+}
+
+.toolbar, .sheet {
+  max-width: 880px;
+  margin: auto;
+}
+
+.toolbar, .row, .sheet address {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.toolbar { align-items: center; margin-bottom: 20px; }
+.toolbar .download {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: white;
+  background: #155746;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.toolbar .download:hover { background: #103d32; }
+
+.sheet {
+  padding: clamp(20px, 6vw, 64px);
+  background: white;
+  border-top: 5px solid #155746;
+  box-shadow: 0 8px 36px #19342e0c;
+}
+.sheet h1 { font: 500 clamp(2rem, 6vw, 3.4rem)/1.1 Georgia, serif; }
+.role { font-size: 1.15em; font-weight: 600; margin: 12px 0 4px; }
+.sheet address { justify-content: flex-start; margin-top: 16px; font-style: normal; }
+.sheet section { margin-top: 28px; border-top: 1px solid #cbd7d2; }
+.sheet h2 {
+  margin: 16px 0 12px;
+  color: #155746;
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.sheet article + article { margin-top: 22px; }
+.sheet h3 { font-size: 1.15em; line-height: 1.3; }
+.sheet article p { margin-top: 5px; }
+.sheet strong { font-weight: 600; color: #30594e; }
+.row span, .meta, .sheet address { color: #50615d; font-size: 0.92em; }
+
+@media (max-width: 600px) {
+  .page { padding: 16px 0 0; }
+  .toolbar { margin: 0 16px 16px; }
+  .row, .sheet address { flex-direction: column; align-items: stretch; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  .page, .sheet { padding: 0; background: white; border: 0; box-shadow: none; }
+  .page { font-size: 10pt; line-height: 1.35; }
+  .toolbar { display: none; }
+  .sheet h1 { font-size: 24pt; }
+  .sheet h2 { margin: 8px 0; break-after: avoid; }
+  .sheet section, .sheet article + article { margin-top: 12px; }
+  .sheet article { break-inside: avoid; }
+  .projects { break-before: page; }
+}

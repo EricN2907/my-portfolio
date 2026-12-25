@@ -40,6 +40,43 @@ async function login(context: BrowserContext, user?: string) {
     },
   ]);
 }
+for (const width of [390, 1440]) {
+  test("portfolio and web CV at " + width + "px", async ({ page, context }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      localStorage.setItem("portfolio-season", "normal");
+      localStorage.setItem("theme", "dark");
+    });
+    await page.goto("/");
+    await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator(".skill-pill .tech-icon")).toHaveCount(10);
+    await expect(page.getByText("High Security")).toHaveCount(0);
+    await expect(page.locator('a[href="https://zalo.me/0825561297"]')).toHaveCount(3);
+    await expect(page.locator('a[href="/cv"]')).toHaveCount(3);
+    await expect(page.locator('a[href="/api/cv/download"]')).toHaveCount(2);
+    const overflow = await page.locator(".tech-card, .timeline-meta, .skill-pill, .action-buttons, .hero-quick-actions")
+      .evaluateAll(nodes => nodes.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
+    expect(overflow).toEqual([]);
+    await page.locator('.hero-quick-actions a[href="/cv"]').click();
+    await expect(page).toHaveURL(/\/cv$/);
+    await expect(page.getByRole("heading", { name: "Sinh viên Kỹ thuật phần mềm" })).toBeVisible();
+    await expect(page.getByText("LazTar", { exact: true })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const button = page.getByRole("link", { name: "Tải CV PDF" });
+    const saving = page.waitForEvent("download");
+    await button.click();
+    const file = await saving;
+    expect(file.suggestedFilename()).toBe("Nguyen-Hoang-Nam-CV.pdf");
+    expect(await file.failure()).toBeNull();
+    await page.route("**/api/cv/download", route => route.fulfill({ status: 404 }));
+    await button.click();
+    await expect(page.getByRole("alert").filter({ hasText: "Chưa tải được PDF" })).toBeVisible();
+    await expect(page).toHaveURL(/\/cv$/);
+    expect(context.pages()).toHaveLength(1);
+  });
+}
+
 test("public contact preserves failure and prevents duplicate clicks", async ({
   page,
 }) => {
@@ -124,6 +161,8 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
   await expect(publicPage.locator(".profile-name-heading")).not.toHaveText(
     draftName,
   );
+  await publicPage.goto("/cv");
+  await expect(publicPage.locator("h1")).not.toHaveText(draftName);
   await publicPage.goto(previewHref!, { waitUntil: "domcontentloaded" });
   await expect(publicPage.locator(".profile-name-heading")).toHaveText(
     draftName,
@@ -140,6 +179,8 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
   await expect(publicPage.locator(".profile-name-heading")).toHaveText(
     draftName,
   );
+  await publicPage.goto("/cv");
+  await expect(publicPage.locator("h1")).toHaveText(draftName);
   await page
     .getByRole("button", { name: "Khôi phục thành nháp", exact: true })
     .first()

@@ -1,4 +1,5 @@
 "use client";
+import { CvActions } from "./CvActions";
 
 import { useEffect, useState } from "react";
 import { useContent } from "./ContentProvider";
@@ -110,9 +111,7 @@ export default function Hero() {
         <a href="#projects" className="hero-action-btn primary">
           <i className="fa-solid fa-code"></i> Explore Projects
         </a>
-        <a href={profile.cv} target="_blank" className="hero-action-btn secondary">
-          <i className="fa-solid fa-file-arrow-down"></i> Resume / CV
-        </a>
+        <CvActions className="hero-action-btn secondary" />
         <a href="#contact" className="hero-action-btn ghost">
           <i className="fa-solid fa-paper-plane"></i> Contact Me
         </a>

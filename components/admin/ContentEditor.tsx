@@ -13,9 +13,9 @@ const labels: Record<string, string> = {
   role: "Vai trò",
   tagline: "Mô tả ngắn",
   avatar: "Ảnh đại diện",
-  cv: "File CV",
+  cv: "Tệp CV để tải xuống (PDF)",
   email: "Email công khai",
-  phone: "Điện thoại",
+  phone: "Số Zalo / điện thoại",
   location: "Địa điểm",
   philosophy: "Phương châm",
   title: "Tiêu đề",
@@ -26,7 +26,7 @@ const labels: Record<string, string> = {
   github: "Repository",
   tags: "Công nghệ",
   featured: "Nổi bật",
-  icon: "Lớp icon Font Awesome",
+  icon: "Biểu tượng",
   period: "Thời gian",
   organization: "Tổ chức",
   type: "Loại",
@@ -50,7 +50,7 @@ const templates: Record<string, unknown> = {
     tags: [],
     featured: false,
   },
-  skills: { name: "Kỹ năng mới", icon: "fa-solid fa-code" },
+  skills: { name: "Kỹ năng mới", icon: "code" },
   experience: {
     period: "2026",
     role: "Vai trò",
@@ -309,10 +309,19 @@ export default function ContentEditor({
         </fieldset>
         <p role="status">{notice}</p>
       </form>
-      <p className="studio-muted">
-        Ảnh/CV: upload ở mục Tài nguyên rồi dán đường dẫn /api/media/… vào
-        trường tương ứng. Lưu nháp trước khi đổi màn hình.
-      </p>
+      {section === "skills" && (
+        <p className="studio-muted">
+          Biểu tượng có sẵn gồm dotnet, amazonaws, postgresql, docker, redis, mongodb,
+          architecture, githubactions, react, python, database và code.
+        </p>
+      )}
+      {section === "profile" && (
+        <p className="studio-muted">
+          Trang /cv dùng nội dung đã xuất bản. Để đổi ảnh hoặc bản PDF tải xuống,
+          hãy tải tệp lên mục Tài nguyên rồi dán đường dẫn /api/media/… vào ô tương ứng.
+          Lưu nháp trước khi đổi màn hình.
+        </p>
+      )}
     </div>
   );
 }

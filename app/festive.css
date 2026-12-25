@@ -1,5 +1,5 @@
 /* Seasonal tokens sit alongside the existing light/dark preference. */
-body[data-season]:not([data-season="normal"]) {
+body[data-season]:where(:not([data-season="normal"])) {
   --bg-main: #faf7ef;
   --text-main: #233b32;
   --text-muted: #646b5d;
@@ -16,7 +16,7 @@ body[data-season]:not([data-season="normal"]) {
   color: var(--text-main);
 }
 
-body[data-season]:not([data-season="normal"])[data-theme="dark"] {
+body[data-season]:where(:not([data-season="normal"]))[data-theme="dark"] {
   --bg-main: #0c201b;
   --text-main: #f2ead7;
   --text-muted: #b3c1b4;
@@ -116,7 +116,7 @@ body[data-season]:not([data-season="normal"]) :is(.social-hub-container, .stats-
 body[data-season]:not([data-season="normal"]) :is(.project-card-new, .tech-card, .service-card):hover { border-color: var(--festive-gold); box-shadow: 0 15px 35px #00000016; }
 body[data-season]:not([data-season="normal"]) :is(.section-badge, .social-hub-tag, .tech-tag) { background: var(--festive-soft); color: var(--festive-accent); border-color: var(--festive-line); }
 body[data-season]:not([data-season="normal"]) :is(.section-title, .project-card-new h3, .tech-card h4, .social-hub-title, .weather-city, .weather-temp) { color: var(--text-main); }
-body[data-season]:not([data-season="normal"]) :is(.tech-card h3, .stat-number) { background: var(--gradient-accent); background-clip: text; -webkit-background-clip: text; }
+body[data-season]:not([data-season="normal"]) .stat-number { background: var(--gradient-accent); background-clip: text; -webkit-background-clip: text; }
 body[data-season]:not([data-season="normal"]) :is(.section-subtitle, .project-card-new p, .tech-card p, .service-card p, .stat-label, .stat-desc) { color: var(--text-muted); }
 body[data-season]:not([data-season="normal"]) :is(.philosophy-quote em, .philosophy-quote-mark, .philosophy-principle > i, .weather-location-pin, .weather-icon-pulse, .weather-live-time) { color: var(--festive-accent); }
 body[data-season]:not([data-season="normal"]) .philosophy-panel { --philosophy-line: var(--festive-line); }

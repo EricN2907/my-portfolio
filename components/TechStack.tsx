@@ -2,6 +2,7 @@
 import { useContent } from "./ContentProvider";
 
 import TiltCard from "./TiltCard";
+import TechIcon from "./TechIcon";
 
 
 
@@ -15,7 +16,7 @@ export default function TechStack() {
         </span>
         <h2 className="section-title">Tech Stack &amp; Tools</h2>
         <p className="section-subtitle">
-          Công cụ và công nghệ mình sử dụng hàng ngày để xây dựng các giải pháp backend chịu tải cao.
+          Những công nghệ mình dùng để xây dựng giao diện, API và triển khai ứng dụng web.
         </p>
       </div>
 
@@ -23,49 +24,46 @@ export default function TechStack() {
         <div className="tech-grid">
           <TiltCard className="tech-card-tilt" maxTilt={6}>
             <div className="tech-card">
-              <i className="fa-brands fa-microsoft icon"></i>
+              <TechIcon name="dotnet" />
               <h3>C# / .NET</h3>
               <h4>Backend Core</h4>
-              <p>Xây dựng hệ thống vững chắc, hiệu suất cao với kiến trúc Clean Architecture &amp; EF Core.</p>
+              <p>Viết API bằng C# và .NET, tổ chức mã theo Clean Architecture và truy cập dữ liệu với EF Core.</p>
             </div>
           </TiltCard>
 
           <TiltCard className="tech-card-tilt" maxTilt={6}>
             <div className="tech-card">
-              <i className="fa-solid fa-network-wired icon"></i>
+              <TechIcon name="architecture" />
               <h3>System Design</h3>
               <h4>Architecture</h4>
-              <p>Thiết kế kiến trúc hệ thống linh hoạt, áp dụng Design Patterns và nguyên lý SOLID.</p>
+              <p>Phân chia trách nhiệm giữa các thành phần và áp dụng nguyên lý SOLID khi thiết kế phần mềm.</p>
             </div>
           </TiltCard>
 
           <TiltCard className="tech-card-tilt" maxTilt={6}>
             <div className="tech-card">
-              <i className="fa-brands fa-aws icon"></i>
+              <TechIcon name="amazonaws" />
               <h3>AWS Cloud</h3>
               <h4>Infrastructure</h4>
-              <p>Hiểu biết và triển khai các dịch vụ Cloud, tối ưu hóa hệ thống phân tán và serverless.</p>
+              <p>Triển khai API serverless với AWS Lambda, API Gateway và DynamoDB.</p>
             </div>
           </TiltCard>
 
           <TiltCard className="tech-card-tilt" maxTilt={6}>
             <div className="tech-card">
-              <i className="fa-solid fa-database icon"></i>
+              <TechIcon name="database" />
               <h3>Databases</h3>
               <h4>SQL &amp; NoSQL</h4>
-              <p>Thiết kế và tối ưu hóa truy xuất dữ liệu cho hệ thống quy mô lớn với PostgreSQL &amp; Redis.</p>
+              <p>Thiết kế bảng, viết truy vấn PostgreSQL và dùng Redis để lưu đệm dữ liệu.</p>
             </div>
           </TiltCard>
         </div>
 
         <div className="tech-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={profile.avatar} alt="Tech Setup" />
+          <img src={profile.avatar} alt={profile.name} />
           <div className="floating-badge badge-top">
             <i className="fa-solid fa-terminal"></i> Clean Code
-          </div>
-          <div className="floating-badge badge-bottom">
-            <i className="fa-solid fa-shield-halved"></i> High Security
           </div>
         </div>
       </div>
@@ -74,7 +72,7 @@ export default function TechStack() {
       <div className="skill-pills-container">
         {skillBadges.map((badge, idx) => (
           <div key={idx} className="skill-pill">
-            <i className={badge.icon}></i>
+            <TechIcon name={badge.icon} />
             <span>{badge.name}</span>
           </div>
         ))}

@@ -1,4 +1,6 @@
 "use client";
+import { zaloUrl } from "@/lib/zalo";
+import TechIcon from "./TechIcon";
 
 import { useState, useRef, type FormEvent } from "react";
 import { useContent } from "./ContentProvider";
@@ -71,13 +73,13 @@ export default function Contact() {
           <TiltCard className="contact-info-card-wrapper" maxTilt={6}>
             <div className="contact-info-card">
               <div className="info-icon">
-                <i className="fa-solid fa-phone"></i>
+                <TechIcon name="zalo" />
               </div>
               <div className="info-content">
-                <h4>Phone Number</h4>
+                <h4>Zalo</h4>
                 <p className="phone-text">{profile.phone}</p>
               </div>
-              <a href={`tel:${profile.phone.replace(/\s/g, "")}`} className="call-link-btn" title="Gọi điện">
+              <a href={zaloUrl(profile.phone)} target="_blank" rel="noopener noreferrer" className="call-link-btn" aria-label="Nhắn tin qua Zalo">
                 <i className="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>

@@ -1,11 +1,22 @@
 "use client";
+import { zaloUrl } from "@/lib/zalo";
+import TechIcon from "./TechIcon";
 import { useContent } from "./ContentProvider";
 
 
 
 
 export default function SocialHub() {
-  const { socials: socialLinks, profile: { cv: useContentCv } } = useContent();
+  const { socials, profile } = useContent();
+  const socialLinks = socials.map(item => {
+    if (item.badgeClass === "phone-pill") {
+      return { ...item, name: "Zalo", handle: profile.phone, url: zaloUrl(profile.phone), isExternal: true };
+    }
+    if (item.badgeClass === "resume-pill") {
+      return { ...item, handle: "Xem CV", url: "/cv", isExternal: false };
+    }
+    return item;
+  });
   return (
     <section className="social-hub-section reveal-on-scroll">
       <div className="social-hub-container">
@@ -20,14 +31,14 @@ export default function SocialHub() {
           {socialLinks.map((item, index) => (
             <a
               key={index}
-              href={item.badgeClass === "resume-pill" ? useContentCv : item.url}
+              href={item.url}
               target={item.isExternal ? "_blank" : undefined}
               rel={item.isExternal ? "noopener noreferrer" : undefined}
               className={`social-pill ${item.badgeClass}`}
               title={`${item.name}: ${item.handle}`}
             >
               <div className="social-pill-icon">
-                <i className={item.icon}></i>
+                {item.badgeClass === "phone-pill" ? <TechIcon name="zalo" /> : <i className={item.icon}></i>}
               </div>
               <div className="social-pill-text">
                 <span className="social-pill-name">{item.name}</span>
