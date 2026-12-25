@@ -1,12 +1,12 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { db } from "./supabase";
-import { configured } from "./env";
+import { configured, env } from "./env";
 import { contentSchema } from "../models";
 import { defaultContent } from "../default-content";
 const loadPublished = unstable_cache(
   async (project: string) => {
-    if (project === "unconfigured") return null;
+    if (!project) return null;
     const client = db();
     const { data: state, error } = await client
       .from("site_state")
@@ -22,12 +22,13 @@ const loadPublished = unstable_cache(
     if (readError) throw new Error("content_unavailable");
     return contentSchema.parse(data.content);
   },
-  ["portfolio-content-v2"],
+  ["portfolio-content-runtime-v2"],
   { tags: ["portfolio-content"], revalidate: 300 },
 );
 
 export async function publishedContent() {
-  const project = configured() ? process.env.NEXT_PUBLIC_SUPABASE_URL! : "unconfigured";
+  // Use the same runtime lookup as db(). Next inlines direct NEXT_PUBLIC_* reads at build time.
+  const project = configured() ? env("NEXT_PUBLIC_SUPABASE_URL") : "";
   // Never persist bundled copy across deployments in the shared data cache.
   return (await loadPublished(project)) ?? defaultContent;
 }
