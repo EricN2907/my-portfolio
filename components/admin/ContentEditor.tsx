@@ -8,7 +8,6 @@ const labels: Record<string, string> = {
   skills: "Kỹ năng",
   experience: "Kinh nghiệm",
   socials: "Liên kết",
-  settings: "Giao diện",
   name: "Tên",
   role: "Vai trò",
   tagline: "Mô tả ngắn",
@@ -34,8 +33,6 @@ const labels: Record<string, string> = {
   url: "Đường dẫn",
   badgeClass: "Lớp giao diện",
   isExternal: "Mở tab mới",
-  season: "Chủ đề mặc định",
-  effects: "Bật hiệu ứng mặc định",
   id: "Mã",
 };
 const templates: Record<string, unknown> = {
@@ -174,7 +171,7 @@ function Field({
         {label}
       </label>
     );
-  if (name === "category" || name === "season")
+  if (name === "category")
     return (
       <label>
         {label}
@@ -182,10 +179,7 @@ function Field({
           value={String(value)}
           onChange={(e) => onChange(e.target.value)}
         >
-          {(name === "category"
-            ? ["backend", "cloud", "ai"]
-            : ["normal", "christmas", "tet"]
-          ).map((v) => (
+          {["backend", "cloud", "ai"].map((v) => (
             <option key={v}>{v}</option>
           ))}
         </select>

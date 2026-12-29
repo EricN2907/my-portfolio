@@ -91,14 +91,19 @@ export const contentSchema = z
           .strict(),
       )
       .max(20),
+    // Older drafts and published versions can still carry seasonal options.
     settings: z
       .object({
         season: z.enum(["normal", "christmas", "tet"]),
         effects: z.boolean(),
       })
-      .strict(),
+      .strict()
+      .optional(),
   })
-  .strict();
+  .strict()
+  .transform(({ profile, projects, skills, experience, socials }) => ({
+    profile, projects, skills, experience, socials,
+  }));
 export type PortfolioContent = z.infer<typeof contentSchema>;
 export const contactSchema = z
   .object({

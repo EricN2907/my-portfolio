@@ -28,23 +28,23 @@ export default function WeatherWidget({
   const [currentTime, setCurrentTime] = useState("");
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // Live ticking clock for Vietnam (GMT+7)
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("vi-VN", {
-        timeZone: "Asia/Ho_Chi_Minh",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-      setCurrentTime(timeStr);
-    };
-
+    const clock = new Intl.DateTimeFormat("vi-VN", {
+      timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit", hour12: false,
+    });
+    let timer: number;
+    function updateTime() {
+      window.clearTimeout(timer);
+      if (document.hidden) return;
+      setCurrentTime(clock.format(new Date()));
+      timer = window.setTimeout(updateTime, 60000 - (Date.now() % 60000));
+    }
     updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    document.addEventListener("visibilitychange", updateTime);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", updateTime);
+    };
   }, []);
 
   // Fetch real-time weather data
@@ -55,7 +55,8 @@ export default function WeatherWidget({
 
       // Coordinates for Ho Chi Minh City (10.8231, 106.6297)
       const res = await fetch(
-        "https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&timezone=Asia%2FBangkok"
+        "https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&timezone=Asia%2FBangkok",
+        { signal: AbortSignal.timeout(5000) },
       );
 
       if (!res.ok) throw new Error("Failed to fetch weather");
@@ -159,7 +160,7 @@ export default function WeatherWidget({
         <span className="weather-temp">{weather.temperature}&deg;C</span>
         <span className="weather-sep">&bull;</span>
         <span className="weather-live-time">
-          <i className="fa-regular fa-clock"></i> {currentTime}
+          <i className="fa-solid fa-clock"></i> {currentTime}
         </span>
         <span className="weather-expand-arrow">
           <i className={`fa-solid ${isExpanded ? "fa-chevron-up" : "fa-chevron-down"}`}></i>
@@ -212,7 +213,7 @@ export default function WeatherWidget({
               </div>
             </div>
             <div className="weather-metric-item">
-              <i className="fa-regular fa-clock"></i>
+              <i className="fa-solid fa-clock"></i>
               <div className="metric-info">
                 <span className="metric-label">Local Time</span>
                 <span className="metric-val">{currentTime}</span>
@@ -231,7 +232,7 @@ export default function WeatherWidget({
             <span className="live-badge">
               <span className="live-dot"></span> LIVE API
             </span>
-            <span>Real-time meteorological satellite telemetry</span>
+            <span>Weather data from Open-Meteo</span>
           </div>
         </div>
       )}

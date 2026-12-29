@@ -16,7 +16,9 @@ export function CvDownload({ className }: { className: string }) {
         throw new Error("unavailable");
       }
       const link = document.createElement("a");
-      link.href = URL.createObjectURL(await response.blob());
+      // Read the full PDF before handing it to the browser download manager.
+      const pdf = new Blob([await response.arrayBuffer()], { type: "application/pdf" });
+      link.href = URL.createObjectURL(pdf);
       link.download = "Nguyen-Hoang-Nam-CV.pdf";
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);

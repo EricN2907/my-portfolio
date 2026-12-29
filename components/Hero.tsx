@@ -1,55 +1,14 @@
 "use client";
 import { CvActions } from "./CvActions";
 
-import { useEffect, useState } from "react";
 import { useContent } from "./ContentProvider";
 import WeatherWidget from "./WeatherWidget";
 
-const roles = [
-  "BACKEND DEVELOPER",
-  "CLOUD ARCHITECT",
-  "SYSTEM OPTIMIZER",
-  "CLEAN CODE ENTHUSIAST",
-];
-
 export default function Hero() {
-  const {profile}=useContent();
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [typingSpeed, setTypingSpeed] = useState(90);
-
-  useEffect(() => {
-    const currentRole = roleIndex===0 ? profile.role.toUpperCase() : roles[roleIndex];
-
-    const handleTyping = () => {
-      if (!isDeleting) {
-        // Typing forward
-        setDisplayText(currentRole.substring(0, displayText.length + 1));
-        setTypingSpeed(80);
-
-        if (displayText.length + 1 === currentRole.length) {
-          // Pause before deleting
-          setTimeout(() => setIsDeleting(true), 1800);
-        }
-      } else {
-        // Deleting backward
-        setDisplayText(currentRole.substring(0, displayText.length - 1));
-        setTypingSpeed(40);
-
-        if (displayText.length === 0) {
-          setIsDeleting(false);
-          setRoleIndex((prev) => (prev + 1) % roles.length);
-        }
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [displayText, isDeleting, roleIndex, typingSpeed, profile.role]);
+  const { profile } = useContent();
 
   return (
-    <section className="mega-typo reveal-on-scroll">
+    <section className="mega-typo">
       {/* Top Status & Weather Badges */}
       <div className="hero-top-badges">
         <p className="hero-status-pill hero-current-role">
@@ -58,11 +17,6 @@ export default function Hero() {
         </p>
         <WeatherWidget variant="pill" />
       </div>
-
-      <p className="seasonal-greeting" lang="vi">
-        <span className="christmas-only">Một mùa an lành. Những ý tưởng mới.</span>
-        <span className="tet-only">Đón xuân an khang. Khởi đầu rực rỡ.</span>
-      </p>
 
       <div className="mega-top">
         <span className="mega-name">{profile.name.toUpperCase()}</span>
@@ -95,12 +49,6 @@ export default function Hero() {
       </h1>
 
       <div className="mega-bottom">
-        <div className="mega-role-wrapper">
-          <span className="mega-role">
-            {displayText}
-            <span className="typewriter-cursor">|</span>
-          </span>
-        </div>
         <p className="mega-tagline">
           {profile.tagline}
         </p>

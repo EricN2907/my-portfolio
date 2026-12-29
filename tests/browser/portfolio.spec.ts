@@ -44,29 +44,62 @@ for (const width of [390, 1440]) {
   test("portfolio and web CV at " + width + "px", async ({ page, context }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
+    let weatherRequests = 0;
+    await page.route("https://api.open-meteo.com/**", route => {
+      weatherRequests++;
+      return route.fulfill({ json: { current: { temperature_2m: 27, weather_code: 1, is_day: 1 } } });
+    });
     await page.addInitScript(() => {
-      localStorage.setItem("portfolio-season", "normal");
+      localStorage.setItem("portfolio-season", window.innerWidth < 768 ? "christmas" : "tet");
       localStorage.setItem("theme", "dark");
     });
     await page.goto("/");
     await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("body[data-season], .season-toolbar, .season-particles, .festive-atmosphere, .seasonal-greeting")).toHaveCount(0);
+    await expect(page.locator(".weather-temp")).toHaveText("27°C");
+    expect(weatherRequests).toBe(1);
+    expect(await page.evaluate(() => document.getAnimations().filter(a => a.effect?.getTiming().iterations === Infinity).length)).toBe(0);
     await expect(page.locator(".skill-pill .tech-icon")).toHaveCount(10);
     await expect(page.getByText("High Security")).toHaveCount(0);
-    await expect(page.locator('a[href="https://zalo.me/0825561297"]')).toHaveCount(3);
-    await expect(page.locator('a[href="/cv"]')).toHaveCount(3);
-    await expect(page.locator('a[href="/api/cv/download"]')).toHaveCount(2);
-    const overflow = await page.locator(".tech-card, .timeline-meta, .skill-pill, .action-buttons, .hero-quick-actions")
+    for (const link of ["https://zalo.me/0825561297", "https://github.com/EricN2907", "mailto:nemnguyenhoang2907@gmail.com"]) {
+      await expect(page.locator(`a[href="${link}"]`)).toHaveCount(1);
+      await expect(page.locator(`#contact a[href="${link}"]`)).toHaveCount(1);
+    }
+    await expect(page.locator('a[href="/cv"]')).toHaveCount(1);
+    await expect(page.locator('a[href="/api/cv/download"]')).toHaveCount(1);
+    await expect(page.locator("#about blockquote")).toHaveCount(1);
+    const song = page.getByRole("link", { name: /The End Of The World.*Sienna Spiro/i });
+    await expect(song).toHaveAttribute("href", "https://open.spotify.com/track/5TD9DWILo3k2FG7GmxyXML");
+    await expect(page.locator(".stats-container, .philosophy-principle, .social-hub-section")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "What I’m Learning" })).toBeVisible();
+    const overflow = await page.locator(".tech-card, .timeline-meta, .skill-pill, .contact-socials, .hero-quick-actions")
       .evaluateAll(nodes => nodes.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
     expect(overflow).toEqual([]);
+    await page.locator('.hero-quick-actions a[href="#contact"]').click();
+    await expect(page.locator("#contact .email-text")).toBeInViewport();
+    await page.getByRole("button", { name: "Back to top" }).click();
+    await expect(page.locator(".mega-center")).toBeInViewport();
     await page.locator('.hero-quick-actions a[href="/cv"]').click();
     await expect(page).toHaveURL(/\/cv$/);
     await expect(page.getByRole("heading", { name: "Sinh viên Kỹ thuật phần mềm" })).toBeVisible();
     await expect(page.getByText("LazTar", { exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const button = page.getByRole("link", { name: "Tải CV PDF" });
-    const saving = page.waitForEvent("download");
-    await button.click();
-    const file = await saving;
+    const [file, response] = await Promise.all([
+      Promise.race([
+        page.waitForEvent("download"),
+        page.getByRole("alert").filter({ hasText: "Chưa tải được PDF" })
+          .waitFor().then(() => { throw new Error("PDF download failed"); }),
+      ]),
+      page.waitForResponse(r => r.url().endsWith("/api/cv/download")).then(async r => {
+        expect(r.status()).toBe(200);
+        expect(r.headers()["content-type"]).toBe("application/pdf");
+        expect(await r.finished()).toBeNull();
+        return r;
+      }),
+      button.click(),
+    ]);
+    expect(response.headers()["content-disposition"]).toContain("attachment");
     expect(file.suggestedFilename()).toBe("Nguyen-Hoang-Nam-CV.pdf");
     expect(await file.failure()).toBeNull();
     await page.route("**/api/cv/download", route => route.fulfill({ status: 404 }));
@@ -158,14 +191,14 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
     .getAttribute("href");
   const publicPage = await context.newPage();
   await publicPage.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(publicPage.locator(".profile-name-heading")).not.toHaveText(
-    draftName,
+  await expect(publicPage.locator(".mega-name")).not.toHaveText(
+    draftName.toUpperCase(),
   );
   await publicPage.goto("/cv");
   await expect(publicPage.locator("h1")).not.toHaveText(draftName);
   await publicPage.goto(previewHref!, { waitUntil: "domcontentloaded" });
-  await expect(publicPage.locator(".profile-name-heading")).toHaveText(
-    draftName,
+  await expect(publicPage.locator(".mega-name")).toHaveText(
+    draftName.toUpperCase(),
   );
   page.on("dialog", (d) => d.accept());
   await page
@@ -176,8 +209,8 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
     page.getByText("Đã xuất bản nội dung.", { exact: true }),
   ).toBeVisible();
   await publicPage.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(publicPage.locator(".profile-name-heading")).toHaveText(
-    draftName,
+  await expect(publicPage.locator(".mega-name")).toHaveText(
+    draftName.toUpperCase(),
   );
   await publicPage.goto("/cv");
   await expect(publicPage.locator("h1")).toHaveText(draftName);
@@ -240,14 +273,16 @@ test("mobile admin and public themes fit the viewport", async ({
     fullPage: true,
   });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await page.getByRole("button", { name: "Normal", exact: true }).click();
-  await page.screenshot({path:"test-results/public-normal-mobile.png",fullPage:true});
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("body")).not.toHaveAttribute("data-theme", "dark");
+  await page.screenshot({path:"test-results/public-light-mobile.png",fullPage:true});
 
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth > innerWidth,
     ),
   ).toBe(false);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  expect(await page.locator(".season-particles").isVisible()).toBe(false);
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("body")).toHaveAttribute("data-theme", "dark");
 });

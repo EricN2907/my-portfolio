@@ -1,57 +1,52 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 
 export default function ScrollProgress() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [showBackToTop, setShowBackToTop] = useState(false);
+  const bar = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const percent = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    let ticking = false;
-
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-          if (totalHeight > 0) {
-            const currentProgress = (window.scrollY / totalHeight) * 100;
-            setScrollProgress(currentProgress);
-          }
-          setShowBackToTop(window.scrollY > 350);
-          ticking = false;
-        });
-        ticking = true;
+    let frame = 0;
+    let lastPercent = -1;
+    function update() {
+      frame = 0;
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      const y = window.scrollY;
+      const ratio = height > 0 ? Math.min(1, Math.max(0, y / height)) : 0;
+      if (bar.current) bar.current.style.transform = `scaleX(${ratio})`;
+      button.current?.classList.toggle("visible", y > 350);
+      const rounded = Math.round(ratio * 100);
+      if (percent.current && rounded !== lastPercent) {
+        percent.current.textContent = rounded + "%";
+        lastPercent = rounded;
       }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
 
   return (
     <>
-      {/* Top glowing progress line */}
-      <div
-        className="scroll-progress-bar"
-        style={{ width: `${scrollProgress}%` }}
-        aria-hidden="true"
-      />
-
-      {/* Floating Back to Top button */}
-      <button
-        onClick={scrollToTop}
-        className={`back-to-top-btn ${showBackToTop ? "visible" : ""}`}
-        aria-label="Back to top"
-      >
-        <i className="fa-solid fa-arrow-up"></i>
-        <span className="scroll-indicator-text">{Math.round(scrollProgress)}%</span>
+      <div ref={bar} className="scroll-progress-bar" aria-hidden="true" />
+      <button ref={button} className="back-to-top-btn" aria-label="Back to top"
+        onClick={() => window.scrollTo({
+          top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        })}>
+        <i className="fa-solid fa-arrow-up" />
+        <span ref={percent} className="scroll-indicator-text" />
       </button>
     </>
   );

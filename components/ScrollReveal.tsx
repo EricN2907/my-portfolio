@@ -8,7 +8,6 @@ export default function ScrollReveal() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("revealed");
-          // Optionally stop observing once revealed
           observer.unobserve(entry.target);
         }
       });
@@ -16,8 +15,8 @@ export default function ScrollReveal() {
 
     const observer = new IntersectionObserver(observerCallback, {
       root: null,
-      rootMargin: "0px 0px -60px 0px",
-      threshold: 0.12,
+      rootMargin: "160px 0px",
+      threshold: 0,
     });
 
     const elements = document.querySelectorAll(".reveal-on-scroll");

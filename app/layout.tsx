@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "@fontsource-variable/outfit";
+import "@fontsource/anton/latin-400.css";
+import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
+import "@fortawesome/fontawesome-free/css/solid.min.css";
+import "@fortawesome/fontawesome-free/css/brands.min.css";
 import "./globals.css";
-import "./festive.css";
 
 const theSignature = localFont({
   src: "../public/fonts/Thesignature.woff",
@@ -22,19 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={theSignature.variable}>
-      <head>
-        {/* Fonts: Outfit & Anton */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Anton&display=swap"
-          rel="stylesheet"
-        />
-        {/* FontAwesome */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        />
-      </head>
-      <body data-season="christmas">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -107,7 +107,7 @@ export default function Navbar() {
           </li>
           <li>
             <Link href="#services" onClick={closeMenu}>
-              Services
+              Learning
             </Link>
           </li>
           <li>
@@ -152,9 +152,10 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             className="nav-btn"
+            aria-label="Source code on GitHub"
           >
             <i className="fa-brands fa-github"></i>
-            <span>GitHub</span>
+            <span>Source</span>
           </a>
 
           <button

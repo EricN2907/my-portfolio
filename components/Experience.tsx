@@ -14,9 +14,9 @@ export default function Experience() {
         <span className="section-badge">
           <i className="fa-solid fa-timeline"></i> Milestones
         </span>
-        <h2 className="section-title">Career Milestones</h2>
+        <h2 className="section-title">Milestones</h2>
         <p className="section-subtitle">
-          Quá trình trau dồi học thuật, thực chiến qua các dự án thực tế và những bước tiến kỹ thuật.
+          Những nơi mình học, làm việc và tham gia dự án.
         </p>
       </div>
 

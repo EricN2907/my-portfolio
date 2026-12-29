@@ -24,9 +24,9 @@ export default function Projects() {
         <span className="section-badge">
           <i className="fa-solid fa-laptop-code"></i> Portfolio Showcase
         </span>
-        <h2 className="section-title">Featured Projects</h2>
+        <h2 className="section-title">Selected Projects</h2>
         <p className="section-subtitle">
-          Các dự án Backend thực chiến, hệ thống Serverless và ứng dụng trí tuệ nhân tạo được xây dựng với kiến trúc tối ưu.
+          Một số dự án mình đã làm khi học ở trường và làm việc cùng nhóm.
         </p>
       </div>
 

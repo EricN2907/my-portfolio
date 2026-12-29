@@ -5,7 +5,7 @@ import TechIcon from "./TechIcon";
 import { useState, useRef, type FormEvent } from "react";
 import { useContent } from "./ContentProvider";
 import TiltCard from "./TiltCard";
-import WeatherWidget from "./WeatherWidget";
+import SocialHub from "./SocialHub";
 
 export default function Contact() {
   const {profile}=useContent();
@@ -37,12 +37,9 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section reveal-on-scroll">
       <div className="section-header text-center">
-        <span className="section-badge">
-          <i className="fa-solid fa-comments"></i> Get In Touch
-        </span>
         <h2 className="section-title">Get In Touch</h2>
         <p className="section-subtitle">
-          Sẵn sàng kết nối, chia sẻ kinh nghiệm và đón nhận cơ hội gia nhập đội ngũ kỹ thuật phát triển.
+          Bạn muốn hỏi về một dự án hay cùng mình làm thử một ý tưởng? Nhắn mình nhé.
         </p>
       </div>
 
@@ -56,12 +53,13 @@ export default function Contact() {
               </div>
               <div className="info-content">
                 <h4>Email Address</h4>
-                <p className="email-text">{profile.email}</p>
+                <a className="email-text" href={"mailto:" + profile.email}>{profile.email}</a>
               </div>
               <button
                 className="copy-btn"
                 onClick={copyEmail}
                 title="Copy email address"
+                aria-label={copied ? "Email copied" : "Copy email address"}
                 type="button"
               >
                 <i className={`fa-solid ${copied ? "fa-check" : "fa-copy"}`}></i>
@@ -93,13 +91,10 @@ export default function Contact() {
               <div className="info-content">
                 <h4>Location</h4>
                 <p className="location-text">{profile.location}</p>
-                <div style={{ marginTop: "6px" }}>
-                  <WeatherWidget variant="compact" />
-                </div>
               </div>
-              <span className="location-status-badge">Available Worldwide</span>
             </div>
           </TiltCard>
+          <SocialHub />
         </div>
 
         {/* Contact Form */}

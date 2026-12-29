@@ -2,7 +2,7 @@
   "profile": {
     "name": "Nguyễn Hoàng Nam",
     "role": "Currently Full Stack Developer at LazTar",
-    "tagline": "Building web applications with React, .NET APIs and AWS.",
+    "tagline": "Mình là Nam, sinh viên Kỹ thuật phần mềm tại FPT. Mình đang học cách kết nối giao diện React với API viết bằng .NET.",
     "avatar": "https://avatars.githubusercontent.com/u/136496226?v=4",
     "cv": "/Nguyen-Hoang-Nam-CV.pdf",
     "email": "nemnguyenhoang2907@gmail.com",
@@ -64,7 +64,7 @@
       "title": "RAG-Financial-Analysis",
       "category": "ai",
       "categoryLabel": "AI & Data",
-      "description": "Hệ thống phân tích tài chính kết hợp sức mạnh của công nghệ RAG (Retrieval-Augmented Generation) để tự động hóa trích xuất và phân tích báo cáo.",
+      "description": "Thử dùng RAG để tìm thông tin trong báo cáo tài chính và trả lời câu hỏi dựa trên tài liệu.",
       "image": "https://opengraph.githubassets.com/1/RAG-Financial-System-Analysis/BE",
       "github": "https://github.com/RAG-Financial-System-Analysis/BE",
       "tags": [
@@ -156,7 +156,7 @@
       "role": "Full Stack Developer",
       "organization": "LazTar",
       "type": "Current Role",
-      "description": "Hiện đang làm Full Stack Developer tại LazTar, đồng hành cùng đội ngũ khoảng 3 tháng và tham gia phát triển cả frontend lẫn backend.",
+      "description": "Tham gia phát triển giao diện và API cùng nhóm tại LazTar.",
       "skills": [
         "Full Stack Development",
         "Frontend",
@@ -180,7 +180,7 @@
     },
     {
       "period": "2025 - 2026",
-      "role": "Backend & Cloud Engineer (Dự án FCJ)",
+      "role": "Dự án serverless trên AWS (FCJ)",
       "organization": "FCJ Serverless Student Management",
       "type": "Cloud & Serverless",
       "description": "Phát triển ứng dụng quản lý sinh viên theo hướng serverless trên AWS, sử dụng Lambda để xử lý nghiệp vụ, API Gateway cung cấp API và DynamoDB lưu dữ liệu.",
@@ -193,7 +193,7 @@
     },
     {
       "period": "2025 - Present",
-      "role": "Core Backend Contributor",
+      "role": "Backend Contributor",
       "organization": "PiedTeam LMS & Edu-Nexus Platform",
       "type": "Open Source & Teamwork",
       "description": "Tham gia phát triển backend cho hệ thống quản lý học tập và nền tảng kết nối giáo dục. Xây dựng API, chức năng đăng nhập, xác thực người dùng và phân quyền theo vai trò (RBAC). Làm việc với dữ liệu trên PostgreSQL.",
@@ -207,10 +207,10 @@
     },
     {
       "period": "2026",
-      "role": "AI & Backend Engineer",
+      "role": "Dự án tìm hiểu RAG",
       "organization": "RAG Financial System Analysis",
-      "type": "AI & Advanced Research",
-      "description": "Tích hợp mô hình AI và kiến trúc Retrieval-Augmented Generation (RAG) vào hệ thống phân tích dữ liệu tài chính. Tự động trích xuất thông tin, đối soát số liệu và xuất báo cáo tài chính thông minh.",
+      "type": "AI Project",
+      "description": "Tìm hiểu cách trích xuất nội dung báo cáo tài chính và dùng RAG để tìm các đoạn liên quan đến câu hỏi.",
       "skills": [
         "Python",
         "RAG Pipeline",
@@ -260,9 +260,5 @@
       "badgeClass": "resume-pill",
       "isExternal": false
     }
-  ],
-  "settings": {
-    "season": "christmas",
-    "effects": true
-  }
+  ]
 }

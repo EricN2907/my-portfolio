@@ -4,8 +4,6 @@ import { useContent } from "./ContentProvider";
 import TiltCard from "./TiltCard";
 import TechIcon from "./TechIcon";
 
-
-
 export default function TechStack() {
   const { skills: skillBadges, profile } = useContent();
   return (
@@ -61,14 +59,18 @@ export default function TechStack() {
 
         <div className="tech-image">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={profile.avatar} alt={profile.name} />
-          <div className="floating-badge badge-top">
-            <i className="fa-solid fa-terminal"></i> Clean Code
-          </div>
+          <img
+            loading="lazy"
+            decoding="async"
+            src={profile.avatar}
+            alt={profile.name}
+            ref={img => { if (img?.complete && !img.naturalWidth) img.hidden = true; }}
+            onLoad={event => { event.currentTarget.hidden = false; }}
+            onError={event => { event.currentTarget.hidden = true; }}
+          />
         </div>
       </div>
 
-      {/* Floating Interactive Skill Pills Carousel / Grid */}
       <div className="skill-pills-container">
         {skillBadges.map((badge, idx) => (
           <div key={idx} className="skill-pill">

@@ -5,7 +5,6 @@ import TiltCard from "./TiltCard";
 interface ServiceItem {
   icon: string;
   title: string;
-  subtitle: string;
   description: string;
   tags: string[];
 }
@@ -13,35 +12,31 @@ interface ServiceItem {
 const services: ServiceItem[] = [
   {
     icon: "fa-solid fa-server",
-    title: "Backend & System Architecture",
-    subtitle: "API Development",
+    title: "API với .NET",
     description:
-      "Xây dựng REST API bằng .NET, tách logic nghiệp vụ khỏi phần lưu trữ dữ liệu theo Clean Architecture.",
+      "Mình tập viết API đăng nhập, kiểm tra dữ liệu đầu vào và phân quyền theo vai trò.",
     tags: ["C# / .NET", "Clean Architecture", "RESTful API", "SOLID"],
   },
   {
     icon: "fa-brands fa-aws",
-    title: "Cloud & Serverless Solutions",
-    subtitle: "Scalable Infrastructure",
+    title: "Làm quen với AWS",
     description:
-      "Kết nối API Gateway với Lambda để xử lý yêu cầu, lưu dữ liệu trong DynamoDB và tệp trên S3.",
+      "Trong dự án quản lý sinh viên, mình dùng API Gateway để gọi Lambda và lưu dữ liệu vào DynamoDB.",
     tags: ["AWS Lambda", "API Gateway", "DynamoDB", "Serverless"],
   },
   {
     icon: "fa-solid fa-database",
-    title: "Database Design & Optimization",
-    subtitle: "Data Reliability & Speed",
+    title: "Cơ sở dữ liệu",
     description:
-      "Thiết kế dữ liệu quan hệ và NoSQL, viết truy vấn, tạo chỉ mục và lưu đệm bằng Redis.",
+      "Mình học cách thiết kế bảng, viết truy vấn SQL và tìm hiểu khi nào nên dùng Redis để lưu đệm.",
     tags: ["PostgreSQL", "MongoDB", "Redis Cache", "Query Tuning"],
   },
   {
     icon: "fa-solid fa-shield-halved",
-    title: "Security, DevOps & CI/CD",
-    subtitle: "Automated & Protected",
+    title: "Kiểm thử và triển khai",
     description:
-      "Đóng gói ứng dụng với Docker, chạy kiểm thử và triển khai qua GitHub Actions. Xác thực người dùng và kiểm tra quyền truy cập API.",
-    tags: ["Docker", "CI/CD Actions", "JWT / OAuth2", "API Security"],
+      "Mình dùng Docker để chạy ứng dụng trên máy và tập thiết lập GitHub Actions để kiểm thử khi đẩy code.",
+    tags: ["Docker", "GitHub Actions", "CI/CD"],
   },
 ];
 
@@ -50,11 +45,11 @@ export default function Services() {
     <section id="services" className="services-section reveal-on-scroll">
       <div className="section-header text-center">
         <span className="section-badge">
-          <i className="fa-solid fa-bolt"></i> What I Do
+          <i className="fa-solid fa-bolt"></i> Practice
         </span>
-        <h2 className="section-title">Core Specializations</h2>
+        <h2 className="section-title">What I’m Learning</h2>
         <p className="section-subtitle">
-          Giải pháp công nghệ chuyên sâu từ tầng kiến trúc Backend, cơ sở dữ liệu đến hạ tầng Cloud hiện đại.
+          Mình đang học cách làm một ứng dụng web, từ viết API và lưu dữ liệu đến đưa ứng dụng lên mạng.
         </p>
       </div>
 
@@ -69,7 +64,6 @@ export default function Services() {
                 <span className="service-index">0{index + 1}</span>
               </div>
               <h3 className="service-title">{service.title}</h3>
-              <h4 className="service-subtitle">{service.subtitle}</h4>
               <p className="service-desc">{service.description}</p>
               <div className="service-tags">
                 {service.tags.map((tag, tIdx) => (

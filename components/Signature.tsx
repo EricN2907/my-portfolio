@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import SignaturePad from "./SignaturePad";
+import dynamic from "next/dynamic";
+
+const SignaturePad = dynamic(() => import("./SignaturePad"), { ssr: false });
 
 interface SignatureProps {
   name?: string;
@@ -167,11 +169,11 @@ export default function Signature({
       )}
 
       {/* Interactive Signature Drawing Pad Modal */}
-      <SignaturePad
+      {isPadOpen && <SignaturePad
         isOpen={isPadOpen}
         onClose={() => setIsPadOpen(false)}
         onSave={handleSaveCustomSignature}
-      />
+      />}
     </div>
   );
 }
