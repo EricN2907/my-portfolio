@@ -1,0 +1,73 @@
+.dock {
+  --left: max(24px, env(safe-area-inset-left));
+  --bottom: calc(24px + env(safe-area-inset-bottom));
+  --surface: #fff;
+  --line: #dbe2ef;
+  position: fixed;
+  inset: auto auto var(--bottom) var(--left);
+  z-index: 998;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 50px;
+}
+
+:global([data-theme="dark"]) .dock {
+  --surface: #131c30;
+  --line: #334158;
+  color-scheme: dark;
+}
+
+.dock, .panel, .error {
+  color: var(--text-main);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 24px #07112626;
+}
+
+.dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 24px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dock button:focus-visible { outline: 2px solid #3397ff; outline-offset: 2px; }
+.dock button:hover { background: var(--line); }
+.dock .play { background: linear-gradient(135deg, #2377ef, #6842db); color: white; }
+.dock .play:hover { background: #3756cc; }
+.expand { gap: 18px; padding: 0 14px 0 12px; }
+.expand i { color: var(--text-muted); }
+.track { min-width: 0; text-align: left; font-size: .9rem; }
+.track strong { display: block; max-width: 175px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.dock small { display: block; color: var(--text-muted); margin-top: 2px; font-size: .8rem; }
+
+.panel, .error {
+  position: fixed;
+  inset: auto auto calc(var(--bottom) + 66px) var(--left);
+  margin: 0;
+  padding: 12px 16px 16px;
+  width: min(346px, 100vw - var(--left) - max(12px, env(safe-area-inset-right)));
+  max-height: calc(100dvh - var(--bottom) - 80px);
+  overflow: auto;
+  border-radius: 20px;
+}
+
+.header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.panel audio { display: block; width: 100%; }
+.panel label { display: block; margin-top: 12px; font-size: .9rem; }
+.panel input { display: block; max-width: 100%; margin: 8px 0; }
+.error { font-size: .9rem; }
+
+@media (max-width: 1100px) {
+  .dock { --left: max(14px, env(safe-area-inset-left)); --bottom: calc(14px + env(safe-area-inset-bottom)); padding: 3px; }
+  .expand { padding: 0; }
+  .expand .track { display: none; }
+}

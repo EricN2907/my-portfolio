@@ -68,18 +68,24 @@ for (const width of [390, 1440]) {
     await expect(page.locator('a[href="/cv"]')).toHaveCount(1);
     await expect(page.locator('a[href="/api/cv/download"]')).toHaveCount(1);
     await expect(page.locator("#about blockquote")).toHaveCount(1);
-    await expect(page.locator('#about a[href*="spotify"], #about iframe, #about input[type=file]')).toHaveCount(0);
-    const player = page.locator("#about audio");
+    await expect(page.locator('#about a[href*="spotify"], #about iframe, #about audio, aside input[type=file]')).toHaveCount(0);
+    const dock = page.getByRole("complementary", { name: "Trình phát nhạc" });
+    const player = dock.locator("audio");
+    await expect(dock).toHaveCSS("position", "fixed");
+    await expect(player).toBeHidden();
     await expect(player).toHaveAttribute("preload", "none");
     await expect(player).toHaveAttribute("src", "/music/the-end-of-the-world.mp3");
     await expect(player).toHaveJSProperty("autoplay", false);
     await expect(player).toHaveJSProperty("controls", true);
-    await player.evaluate(async (audio: HTMLAudioElement) => {
-      audio.muted = true;
-      await audio.play();
-    });
+    await player.evaluate((audio: HTMLAudioElement) => { audio.muted = true; });
+    await dock.getByRole("button", { name: /^Phát The End/ }).click();
     await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
-    await player.evaluate((audio: HTMLAudioElement) => audio.pause());
+    await dock.getByRole("button", { name: "Điều khiển nhạc" }).click();
+    await expect(player).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: `test-results/player-${width}.png` });
+    await dock.getByRole("button", { name: "Thu gọn" }).click();
+    await expect(player).toBeHidden();
+    await expect(player).toHaveJSProperty("paused", false);
     await expect(page).toHaveURL(/\/$/);
     const lazTar = page.locator("#experience .timeline-content").filter({ hasText: "LazTar" });
     await expect(lazTar.locator(".timeline-role")).toHaveText("Full Stack Developer");
@@ -92,6 +98,13 @@ for (const width of [390, 1440]) {
     expect(overflow).toEqual([]);
     await page.locator('.hero-quick-actions a[href="#contact"]').click();
     await expect(page.locator("#contact .email-text")).toBeInViewport();
+    await expect(dock).toBeInViewport({ ratio: 1 });
+    const bounds = await dock.boundingBox();
+    expect(bounds!.x).toBeLessThan(32);
+    expect(bounds!.y + bounds!.height).toBeGreaterThan(868);
+    expect(bounds!.x + bounds!.width).toBeLessThan(width - 80);
+    await dock.getByRole("button", { name: /^Tạm dừng The End/ }).click();
+    await expect(player).toHaveJSProperty("paused", true);
     await page.getByRole("button", { name: "Back to top" }).click();
     await expect(page.locator(".mega-center")).toBeInViewport();
     await page.locator('.hero-quick-actions a[href="/cv"]').click();
@@ -228,10 +241,11 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
   wav.writeUInt16LE(16, 34);
   wav.write("data", 36);
   wav.writeUInt32LE(wav.length - 44, 40);
+  await publicPage.getByRole("button", { name: "Điều khiển nhạc" }).click();
   await publicPage.getByLabel("Nghe thử trên máy này").setInputFiles({
     name: "silent.wav", mimeType: "audio/wav", buffer: wav,
   });
-  const player = publicPage.locator("#about audio");
+  const player = publicPage.locator("aside audio");
   await expect(player).toHaveAttribute("src", /^blob:/);
   await expect(player).toHaveJSProperty("controls", true);
   await expect(player).toHaveJSProperty("paused", true);

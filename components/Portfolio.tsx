@@ -11,6 +11,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollReveal from "@/components/ScrollReveal";
+import MusicPlayer from "@/components/MusicPlayer";
 
 export default function Portfolio({ content, preview = false }: { content: PortfolioContent; preview?: boolean }) {
   return (
@@ -21,7 +22,7 @@ export default function Portfolio({ content, preview = false }: { content: Portf
 
         <Navbar />
         <Hero />
-        <About preview={preview} />
+        <About />
         <Services />
         <TechStack />
         <Experience />
@@ -29,6 +30,7 @@ export default function Portfolio({ content, preview = false }: { content: Portf
         <Contact />
         <Footer />
       </main>
+      <MusicPlayer preview={preview || process.env.NODE_ENV === "development"} />
     </ContentProvider>
   );
 }
