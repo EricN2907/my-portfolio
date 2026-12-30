@@ -68,8 +68,23 @@ for (const width of [390, 1440]) {
     await expect(page.locator('a[href="/cv"]')).toHaveCount(1);
     await expect(page.locator('a[href="/api/cv/download"]')).toHaveCount(1);
     await expect(page.locator("#about blockquote")).toHaveCount(1);
-    const song = page.getByRole("link", { name: /The End Of The World.*Sienna Spiro/i });
-    await expect(song).toHaveAttribute("href", "https://open.spotify.com/track/5TD9DWILo3k2FG7GmxyXML");
+    await expect(page.locator('#about a[href*="spotify"], #about iframe, #about input[type=file]')).toHaveCount(0);
+    const player = page.locator("#about audio");
+    await expect(player).toHaveAttribute("preload", "none");
+    await expect(player).toHaveAttribute("src", "/music/the-end-of-the-world.mp3");
+    await expect(player).toHaveJSProperty("autoplay", false);
+    await expect(player).toHaveJSProperty("controls", true);
+    await player.evaluate(async (audio: HTMLAudioElement) => {
+      audio.muted = true;
+      await audio.play();
+    });
+    await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
+    await player.evaluate((audio: HTMLAudioElement) => audio.pause());
+    await expect(page).toHaveURL(/\/$/);
+    const lazTar = page.locator("#experience .timeline-content").filter({ hasText: "LazTar" });
+    await expect(lazTar.locator(".timeline-role")).toHaveText("Full Stack Developer");
+    await expect(lazTar).toContainText("12 thành viên, gồm 2 BA, 3 QA và 7 Dev");
+    await expect(lazTar).toContainText("chủ yếu làm backend");
     await expect(page.locator(".stats-container, .philosophy-principle, .social-hub-section")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "What I’m Learning" })).toBeVisible();
     const overflow = await page.locator(".tech-card, .timeline-meta, .skill-pill, .contact-socials, .hero-quick-actions")
@@ -83,6 +98,7 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(/\/cv$/);
     await expect(page.getByRole("heading", { name: "Sinh viên Kỹ thuật phần mềm" })).toBeVisible();
     await expect(page.getByText("LazTar", { exact: true })).toBeVisible();
+    await expect(page.locator("article").filter({ hasText: "LazTar" })).toContainText("2 BA, 3 QA và 7 Dev");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const button = page.getByRole("link", { name: "Tải CV PDF" });
     const [file, response] = await Promise.all([
@@ -197,6 +213,34 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
   await publicPage.goto("/cv");
   await expect(publicPage.locator("h1")).not.toHaveText(draftName);
   await publicPage.goto(previewHref!, { waitUntil: "domcontentloaded" });
+  await expect(publicPage.locator("body")).toHaveAttribute("data-theme", "dark");
+  // One second of silent mono PCM. No audio leaves the browser.
+  const wav = Buffer.alloc(44 + 16000);
+  wav.write("RIFF");
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(16000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(wav.length - 44, 40);
+  await publicPage.getByLabel("Nghe thử trên máy này").setInputFiles({
+    name: "silent.wav", mimeType: "audio/wav", buffer: wav,
+  });
+  const player = publicPage.locator("#about audio");
+  await expect(player).toHaveAttribute("src", /^blob:/);
+  await expect(player).toHaveJSProperty("controls", true);
+  await expect(player).toHaveJSProperty("paused", true);
+  await player.evaluate(async (audio: HTMLAudioElement) => {
+    await audio.play();
+    audio.pause();
+  });
+  await expect(player).toHaveJSProperty("duration", 1);
+  await expect(publicPage).toHaveURL(new RegExp(previewHref! + "$"));
   await expect(publicPage.locator(".mega-name")).toHaveText(
     draftName.toUpperCase(),
   );

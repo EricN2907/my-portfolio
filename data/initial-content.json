@@ -156,11 +156,11 @@
       "role": "Full Stack Developer",
       "organization": "LazTar",
       "type": "Current Role",
-      "description": "Tham gia phát triển giao diện và API cùng nhóm tại LazTar.",
+      "description": "Nhóm dự án có 12 thành viên, gồm 2 BA, 3 QA và 7 Dev. Mình chủ yếu làm backend, tập trung vào việc viết API và cũng tham gia phát triển giao diện.",
       "skills": [
-        "Full Stack Development",
-        "Frontend",
-        "Backend"
+        "Backend",
+        "API Development",
+        "Frontend"
       ]
     },
     {

@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 import ScrollProgress from "@/components/ScrollProgress";
 import ScrollReveal from "@/components/ScrollReveal";
 
-export default function Portfolio({ content }: { content: PortfolioContent }) {
+export default function Portfolio({ content, preview = false }: { content: PortfolioContent; preview?: boolean }) {
   return (
     <ContentProvider content={content}>
       <main className="main-wrapper">
@@ -21,7 +21,7 @@ export default function Portfolio({ content }: { content: PortfolioContent }) {
 
         <Navbar />
         <Hero />
-        <About />
+        <About preview={preview} />
         <Services />
         <TechStack />
         <Experience />

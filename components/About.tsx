@@ -1,8 +1,9 @@
 "use client";
 import { useContent } from "./ContentProvider";
 import Signature from "./Signature";
+import NotePlayer from "./NotePlayer";
 
-export default function About() {
+export default function About({ preview }: { preview: boolean }) {
   const { profile } = useContent();
   return (
     <section id="about" className="quotes-section about-note" lang="vi">
@@ -11,11 +12,7 @@ export default function About() {
           <h2 className="philosophy-eyebrow">Ghi chú cho mình</h2>
           <blockquote className="philosophy-quote">{profile.philosophy}</blockquote>
           <div className="philosophy-signoff">
-            <a className="note-track" target="_blank" rel="noopener noreferrer"
-              href="https://open.spotify.com/track/5TD9DWILo3k2FG7GmxyXML">
-              <i className="fa-brands fa-spotify" aria-hidden="true" />
-              <span><strong lang="en">The End Of The World</strong><small>Sienna Spiro · Mở trên Spotify ↗</small></span>
-            </a>
+            <NotePlayer preview={preview || process.env.NODE_ENV === "development"} />
             <Signature name="Eric Nem" allowCustomDraw={false} defaultMode="font" className="philosophy-signature" />
           </div>
         </div>

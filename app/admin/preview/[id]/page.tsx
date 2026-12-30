@@ -27,7 +27,7 @@ export default async function Preview({
       <div className="preview-banner">
         Bản xem trước riêng tư — chưa xuất bản <a href="/admin">Về quản trị</a>
       </div>
-      <Portfolio content={contentSchema.parse(data.content)} />
+      <Portfolio content={contentSchema.parse(data.content)} preview />
     </>
   );
 }
