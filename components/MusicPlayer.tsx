@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import styles from "./MusicPlayer.module.css";
+import { fullWave, miniWave, useMusicSpectrum } from "./useMusicSpectrum";
 
 export default function MusicPlayer({ preview }: { preview: boolean }) {
   const audio = useRef<HTMLAudioElement>(null);
@@ -10,6 +11,7 @@ export default function MusicPlayer({ preview }: { preview: boolean }) {
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const src = local?.url || process.env.PORTFOLIO_TRACK;
+  const { mini, full } = useMusicSpectrum(audio, src);
   const title = local?.name ?? "The End Of The World";
   const label = local ? title : `${title} – Sienna Spiro`;
 
@@ -50,15 +52,22 @@ export default function MusicPlayer({ preview }: { preview: boolean }) {
       <button className={styles.expand} type="button" popoverTarget={panelId}
         aria-label="Điều khiển nhạc" title="Điều khiển nhạc">
         {track}
-        <i aria-hidden="true" className="fa-solid fa-sliders" />
+        <svg className={styles.mini} viewBox="0 0 42 32" aria-hidden="true">
+          <path ref={mini} d={miniWave} />
+        </svg>
       </button>
       {failed && <span className={styles.error} role="status">Không thể phát tệp âm thanh này.</span>}
       <div className={styles.panel} id={panelId} popover="auto">
-        <div className={styles.header}>
-          {track || "Nghe thử"}
-          <button type="button" popoverTarget={panelId} popoverTargetAction="hide" aria-label="Thu gọn">
-            <i className="fa-solid fa-xmark" aria-hidden="true" />
-          </button>
+        <div className={styles.scene}>
+          <div className={styles.header}>
+            {track || "Nghe thử"}
+            <button type="button" popoverTarget={panelId} popoverTargetAction="hide" aria-label="Thu gọn">
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
+          </div>
+          <svg className={styles.wave} viewBox="0 0 312 32" aria-hidden="true">
+            <path ref={full} d={fullWave} />
+          </svg>
         </div>
         {src && (
           <audio ref={audio} key={src} aria-label={label} controls preload="none" src={src}
