@@ -30,7 +30,7 @@ export default function Portfolio({ content, preview = false }: { content: Portf
         <Contact />
         <Footer />
       </main>
-      <MusicPlayer preview={preview || process.env.NODE_ENV === "development"} />
+      <MusicPlayer preview={preview} />
     </ContentProvider>
   );
 }

@@ -50,6 +50,13 @@ for (const width of [390, 1440]) {
       return route.fulfill({ json: { current: { temperature_2m: 27, weather_code: 1, is_day: 1 } } });
     });
     await page.addInitScript(() => {
+      // Reproduce an autoplay rejection even when the browser has remembered consent.
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        HTMLMediaElement.prototype.play = play;
+        this.dataset.autoplayBlocked = "true";
+        return Promise.reject(new DOMException("Interaction required", "NotAllowedError"));
+      };
       localStorage.setItem("portfolio-season", window.innerWidth < 768 ? "christmas" : "tet");
       localStorage.setItem("theme", "dark");
     });
@@ -75,14 +82,17 @@ for (const width of [390, 1440]) {
     await expect(player).toBeHidden();
     await expect(player).toHaveAttribute("preload", "none");
     await expect(player).toHaveAttribute("src", "/music/the-end-of-the-world.mp3");
-    await expect(player).toHaveJSProperty("autoplay", false);
+    await expect(player).toHaveAttribute("data-autoplay-blocked", "true");
+    await expect(player).toHaveJSProperty("paused", true);
+    await expect(dock.getByRole("status")).toHaveCount(0);
     await expect(player).toHaveJSProperty("controls", true);
     const mini = dock.locator("button svg path");
     const wave = dock.locator("[popover] svg path");
     const idleMini = await mini.getAttribute("d");
     const idleWave = await wave.getAttribute("d");
     await expect(dock).toHaveCSS("background-image", /dusk\.svg/);
-    await dock.getByRole("button", { name: /^Phát The End/ }).click();
+    if (width === 390) await page.locator(".mega-center").click();
+    else await page.keyboard.press("Enter");
     await expect.poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime)).toBeGreaterThan(0);
     await dock.getByRole("button", { name: "Điều khiển nhạc" }).click();
     await expect(player).toBeInViewport({ ratio: 1 });
@@ -98,6 +108,8 @@ for (const width of [390, 1440]) {
     await expect(player).toHaveJSProperty("paused", false);
     await dock.getByRole("button", { name: /^Tạm dừng The End/ }).click();
     await expect(mini).toHaveAttribute("d", idleMini!);
+    await page.locator(".mega-center").click();
+    await expect(player).toHaveJSProperty("paused", true);
     await dock.getByRole("button", { name: /^Phát The End/ }).click();
     await expect(mini).not.toHaveAttribute("d", idleMini!);
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -244,6 +256,7 @@ test("owner drafts, previews, publishes, restores and handles contacts", async (
   await expect(publicPage.locator("h1")).not.toHaveText(draftName);
   await publicPage.goto(previewHref!, { waitUntil: "domcontentloaded" });
   await expect(publicPage.locator("body")).toHaveAttribute("data-theme", "dark");
+  await expect(publicPage.locator("aside audio")).toHaveJSProperty("paused", true);
   // One second of silent mono PCM. No audio leaves the browser.
   const wav = Buffer.alloc(44 + 16000);
   wav.write("RIFF");

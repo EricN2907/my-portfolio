@@ -1,8 +1,8 @@
 .dock {
   --left: max(24px, env(safe-area-inset-left));
   --bottom: calc(24px + env(safe-area-inset-bottom));
-  --surface: #15132b;
-  --line: #ffffff36;
+  --surface: #181332;
+  --rim: linear-gradient(115deg, #76eaff99, #9675ff80 44%, #ff8ebbcc 84%, #ffca84a6);
   --art: url("/music/dusk.svg");
   color-scheme: dark;
   position: fixed;
@@ -16,14 +16,20 @@
 
 .dock, .panel, .error {
   color: #fff;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 6px 24px #08091f40;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--rim) border-box;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 26px #11083340;
 }
 
 .dock {
-  background: linear-gradient(95deg, #14102bc9 40%, #241734ad 76%, #15132be6),
-    var(--art) center 54% / cover var(--surface);
+  background:
+    linear-gradient(105deg, #17265bc9, #311252cc 46%, #47184894 70%, #171131f5) padding-box,
+    var(--art) center 54% / cover padding-box, var(--rim) border-box;
+}
+
+.dock[data-playing="true"] {
+  --rim: linear-gradient(115deg, #53eced, #ad89ff 46%, #ff78bd 78%, #ffce88);
+  box-shadow: 0 6px 24px #10092940, -5px 1px 20px #51caff24, 6px 2px 20px #ed61ff33;
 }
 
 .dock button {
@@ -42,12 +48,20 @@
 
 .dock button:focus-visible { outline: 2px solid #3397ff; outline-offset: 2px; }
 .dock button:hover { background: #0003; }
-.dock .play { background: linear-gradient(135deg, #fff7e6, #ffc4c1); color: #301c42; }
-.dock .play:hover { background: white; }
+.dock .play {
+  background: linear-gradient(140deg, #ffe697 8%, #ff94ad 58%, #e885ff);
+  color: #221138;
+  box-shadow: inset 0 1px 1px #ffffff80, 0 0 12px #ff82b54d;
+}
+.dock[data-playing="true"] .play {
+  background: linear-gradient(135deg, #75ffda, #77dfff 47%, #c496ff);
+  box-shadow: inset 0 1px 1px #ffffff99, 0 0 14px #54deff66;
+}
+.dock .play:hover { filter: brightness(1.12); }
 .expand { gap: 16px; padding: 0 10px 0 12px; }
 .track { min-width: 0; text-align: left; font-size: .9rem; }
 .track strong { display: block; max-width: 175px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.dock small { display: block; color: #ffe2dc; margin-top: 2px; font-size: .8rem; }
+.dock small { display: block; color: #ffd1e9; margin-top: 2px; font-size: .8rem; }
 
 .panel, .error {
   position: fixed;
@@ -65,23 +79,25 @@
   position: relative;
   margin: 0 -12px;
   aspect-ratio: 2.12;
-  background: linear-gradient(0deg, var(--surface) 2%, transparent 38%),
-    linear-gradient(135deg, #100e2bcc, transparent 64%), var(--art) center / cover;
+  background:
+    linear-gradient(0deg, var(--surface) 3%, transparent 42%),
+    linear-gradient(125deg, #0b1d59ed, #46148159 46%, #ff38962e 78%, #ffad482b),
+    var(--art) center / cover;
 }
 .header { display: flex; align-items: center; justify-content: space-between; padding: 12px 10px 0 18px; }
 .header .track { font-size: 1.05rem; text-shadow: 0 1px 5px #0f0e26; }
 .header strong { max-width: min(205px, 58vw); }
-.header button { background: #15132b69; }
+.header button { background: #27124499; box-shadow: inset 0 0 0 1px #ffd6f13b; }
 .mini, .wave {
   display: block;
-  stroke: #ffe5cf;
   stroke-width: 3.5;
   stroke-linecap: round;
   pointer-events: none;
 }
 .mini { width: 35px; }
 .wave { position: absolute; bottom: 9px; left: 5%; width: 90%; }
-.panel audio { display: block; width: 100%; }
+.panel audio { display: block; width: 100%; accent-color: #ff94cf; }
+.panel audio::-webkit-media-controls-panel { background-color: #34275b; }
 .panel label { display: block; margin-top: 12px; font-size: .9rem; }
 .panel input { display: block; max-width: 100%; margin: 8px 0; }
 .error { font-size: .9rem; }
